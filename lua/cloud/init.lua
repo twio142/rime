@@ -1,11 +1,11 @@
 -- https://github.com/hchunhui/librime-cloud/
--- 云拼音，通过 "key_binder/cloud_pinyin" 触发（默认为 Control+t）
--- 安装: 将 simplehttp.dll 放到 /usr/local/bin/lua/$LUAV/ 下
+-- 云拼音，通过 "key_binder/cloud_pinyin" 触发 (若未设定则默认关闭)
+-- 安装: 将 simplehttp.dll 放到 /usr/local/lib/lua/$LUAV/ 下
 -- 使用：
 -- 将 "lua_translator@*cloud*translator" 和 "lua_processor@cloud*processor"
 -- 分别加到输入方案的 engine/translators 和 engine/processors 中
 
-local provider = "baidu" -- or "google"
+local provider = "google" -- baidu / google / sogou
 
 local flypy_map = {
 	["aa"] = "a",
@@ -461,7 +461,7 @@ end
 -- 简拼
 local function jianpin(input)
 	local result = ""
-	-- 遍历输入字符串，每次迭代时添加当前字符和'%27'，%27是'的转义形式
+	-- 遍历输入字符串，每次迭代时添加当前字符和`%27`，即单引号'
 	for i = 1, #input do
 	   result = result .. (consonants[input:sub(i, i)] or input:sub(i, i))  .. "%27"
 	end
@@ -472,9 +472,12 @@ local flag = false
 
 local function processor(key, env)
 	local config = env.engine.schema.config
-	local trigger_key = config:get_string('key_binder/cloud_pinyin') or "Control+t"
 	local kAccepted = 1
 	local kNoop = 2
+	local trigger_key = config:get_string('key_binder/cloud_pinyin')
+	if not trigger_key then
+		return kNoop
+	end
 	local engine = env.engine
 	local context = engine.context
 
@@ -495,7 +498,7 @@ local function translator(input, seg)
 	end
 	if flag then
 		flag = false
-		local t = require("cloud_private." .. provider)
+		local t = require("cloud." .. provider)
 
 		local sp = shuangpin(input)
 		t(sp, seg)
