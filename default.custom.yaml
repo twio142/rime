@@ -34,6 +34,8 @@ patch:
     - {when: has_menu, accept: Shift+Tab, send: Page_Up}
     - {when: has_menu, accept: Tab, send: Page_Down}
 
+  key_binder/cloud_pinyin: Control+t
+
   switcher/caption: …
   switcher/fold_options: false
   switcher/hotkeys:
