@@ -7,3 +7,5 @@
 T 恤	txu
 B 站	bvj
 〔简／繁〕	simp
+〔下一方案〕	next
+〔菜单〕	menu

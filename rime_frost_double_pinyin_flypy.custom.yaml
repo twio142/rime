@@ -18,5 +18,5 @@ patch:
 
   engine/translators/@after 2: lua_translator@*cloud*translator
 
-  engine/processors/@after 1: lua_processor@*switch
+  engine/processors/@before 1: lua_processor@*switcher
   engine/processors/@after 2: lua_processor@*cloud*processor
