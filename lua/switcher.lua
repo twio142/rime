@@ -52,6 +52,11 @@ local kNoop = 2
 
 local function selector(key, env)
   if env.switcher == nil then return kNoop end
+
+  if env.switcher.active then
+    return env.switcher:process_key(key) and kAccepted or kNoop
+  end
+
   if key:release() or key:alt() then return kNoop end
   local idx = select_index(key,env)
   if idx < 0 then return kNoop end
@@ -63,6 +68,10 @@ local function selector(key, env)
   elseif ctx.input == "next" and idx == 0 then
     env.switcher:select_next_schema()
     ctx:clear()
+    return kAccepted
+  elseif ctx.input == "menu" and idx == 0 then
+    ctx:clear()
+    env.switcher:activate()
     return kAccepted
   end
 
