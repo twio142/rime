@@ -1,0 +1,26 @@
+# 18 键手机适配方案
+
+# 基于白露小鹤
+__include: rime_frost_double_pinyin_flypy.schema:/
+
+schema:
+  schema_id: rime_frost_flypy_18
+  name: 白霜小鹤-18键
+  version: 2026.05.04
+
+translator:
+  prism: rime_frost_flypy_18
+
+# 适配 18 键布局
+speller:
+  algebra:
+    __include: rime_frost_double_pinyin_flypy.schema:/speller/algebra
+    __append:
+      - derive/e/w/ # 点击 WE (发w) 匹配 e
+      - derive/t/r/ # 点击 RT (发r) 匹配 t
+      - derive/o/i/ # 点击 IO (发i) 匹配 o
+      - derive/d/s/ # 点击 SD (发s) 匹配 d
+      - derive/g/f/ # 点击 FG (发f) 匹配 g
+      - derive/k/j/ # 点击 JK (发j) 匹配 k
+      - derive/c/x/ # 点击 XC (发x) 匹配 c
+      - derive/n/b/ # 点击 BN (发b) 匹配 n

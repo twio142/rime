@@ -1,0 +1,50 @@
+patch:
+  keyboards:
+    __include: hamster_keyboards:/keyboards
+
+  # hamster.app.yaml - only takes effect when set in the app
+  displayCaret: false
+  keyboard/disableSwipeLabel: false
+  keyboard/displayButtonBubbles: true
+  keyboard/enableButtonUnderBorder: false
+  keyboard/enableEmbeddedInputMode: true
+  keyboard/enableLoadingTextForSpaceButton: false
+  keyboard/enableNineGridOfNumericKeyboard: false
+  keyboard/enableRimeOptionState: false
+  keyboard/fontSizeScale: 0.000
+  keyboard/lockShiftState: false
+  keyboard/pairsOfSymbols:
+    - "[]"
+    - ()
+    - “”
+    - ‘’
+    - 「」
+    - （）
+    - 《》
+  keyboard/symbolsOfCursorBack:
+    - "[]"
+    - ()
+    - “”
+    - ‘’
+    - 「」
+    - （）
+    - 《》
+    - "\"\""
+    - "''"
+  keyboard/symbolsOfReturnToMainKeyboard:
+    - ，
+    - 。
+    - ！
+    - ？
+    - ”
+    - ’
+    - " "
+  keyboard/useKeyboardType: 18键
+  swipe/actionCalloutDragSensitivity: 30
+  swipe/spaceDragSensitivity: 6
+  toolbar/candidateCommentFontSize: 10
+  toolbar/candidateTextFontSize: 18
+  toolbar/codingAreaFontSize: 12
+  toolbar/displayAppIconButton: false
+  toolbar/heightOfCodingArea: 12
+  toolbar/heightOfToolbar: 30

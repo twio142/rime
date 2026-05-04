@@ -1,0 +1,1971 @@
+# 用于 iOS 仓输入法的 18 键布局
+# 包含配套的中文、英文、数字、符号键盘
+
+keyboards:
+  - name: 18键
+    isPrimary: true
+    rows:
+      - keys:
+          - action:
+              character: {char: q}
+            width: available
+            lightModeStyleName: base
+            darkModeStyleName: base
+            swipe:
+              - action:
+                  character: {char: "1"}
+                direction: up
+            callout:
+              - action:
+                  symbol: {char: q}
+              - action:
+                  symbol: {char: Q}
+          - action:
+              character: {char: w}
+            width: available
+            label: we
+            lightModeStyleName: base
+            darkModeStyleName: base
+            swipe:
+              - action:
+                  character: {char: "2"}
+                direction: up
+              - action:
+                  character: {char: "3"}
+                direction: down
+              - action:
+                  character: {char: w}
+                processByRIME: true
+                direction: left
+              - action:
+                  character: {char: e}
+                direction: right
+                processByRIME: true
+            callout:
+              - action:
+                  symbol: {char: w}
+              - action:
+                  symbol: {char: W}
+              - action:
+                  symbol: {char: e}
+              - action:
+                  symbol: {char: E}
+          - action:
+              character: {char: r}
+            width: available
+            label: rt
+            lightModeStyleName: base
+            darkModeStyleName: base
+            swipe:
+              - action:
+                  character: {char: "4"}
+                direction: up
+              - action:
+                  character: {char: "5"}
+                direction: down
+              - action:
+                  character: {char: r}
+                processByRIME: true
+                direction: left
+              - action:
+                  character: {char: t}
+                processByRIME: true
+                direction: right
+            callout:
+              - action:
+                  symbol: {char: r}
+              - action:
+                  symbol: {char: R}
+              - action:
+                  symbol: {char: t}
+              - action:
+                  symbol: {char: T}
+          - action:
+              character: {char: y}
+            width: available
+            lightModeStyleName: base
+            darkModeStyleName: base
+            swipe:
+              - action:
+                  character: {char: "6"}
+                direction: up
+            callout:
+              - action:
+                  symbol: {char: y}
+              - action:
+                  symbol: {char: Y}
+          - action:
+              character: {char: u}
+            width: available
+            lightModeStyleName: base
+            darkModeStyleName: base
+            swipe:
+              - action:
+                  character: {char: "7"}
+                direction: up
+            callout:
+              - action:
+                  symbol: {char: u}
+              - action:
+                  symbol: {char: U}
+          - action:
+              character: {char: i}
+            width: available
+            label: io
+            lightModeStyleName: base
+            darkModeStyleName: base
+            swipe:
+              - action:
+                  character: {char: "8"}
+                direction: up
+              - action:
+                  character: {char: "9"}
+                direction: down
+              - action:
+                  character: {char: i}
+                processByRIME: true
+                direction: left
+              - action:
+                  character: {char: o}
+                processByRIME: true
+                direction: right
+            callout:
+              - action:
+                  symbol: {char: o}
+              - action:
+                  symbol: {char: O}
+              - action:
+                  symbol: {char: i}
+              - action:
+                  symbol: {char: I}
+          - action:
+              character: {char: p}
+            width: available
+            lightModeStyleName: base
+            darkModeStyleName: base
+            swipe:
+              - action:
+                  character: {char: "0"}
+                direction: up
+            callout:
+              - action:
+                  symbol: {char: p}
+              - action:
+                  symbol: {char: P}
+      - keys:
+          - action: none
+            width: {percentage: 0.05}
+          - action:
+              character: {char: a}
+            width: available
+            lightModeStyleName: base
+            darkModeStyleName: base
+            swipe:
+              - action:
+                  character: {char: "@"}
+                direction: up
+            callout:
+              - action:
+                  symbol: {char: a}
+              - action:
+                  symbol: {char: A}
+          - action:
+              character: {char: s}
+            width: available
+            label: sd
+            lightModeStyleName: base
+            darkModeStyleName: base
+            swipe:
+              - action:
+                  character: {char: "&"}
+                direction: up
+              - action:
+                  character: {char: s}
+                processByRIME: true
+                direction: left
+              - action:
+                  character: {char: d}
+                processByRIME: true
+                direction: right
+            callout:
+              - action:
+                  symbol: {char: s}
+              - action:
+                  symbol: {char: S}
+              - action:
+                  symbol: {char: d}
+              - action:
+                  symbol: {char: D}
+          - action:
+              character: {char: f}
+            width: available
+            label: fg
+            lightModeStyleName: base
+            darkModeStyleName: base
+            swipe:
+              - action:
+                  character: {char: （}
+                label: ()
+                direction: up
+              - action:
+                  character: {char: f}
+                processByRIME: true
+                direction: left
+              - action:
+                  character: {char: g}
+                processByRIME: true
+                direction: right
+            callout:
+              - action:
+                  symbol: {char: f}
+              - action:
+                  symbol: {char: F}
+              - action:
+                  symbol: {char: g}
+              - action:
+                  symbol: {char: G}
+          - action:
+              character: {char: h}
+            width: available
+            lightModeStyleName: base
+            darkModeStyleName: base
+            swipe:
+              - action:
+                  character: {char: 「}
+                label: 「」
+                direction: up
+            callout:
+              - action:
+                  symbol: {char: h}
+              - action:
+                  symbol: {char: H}
+          - action:
+              character: {char: j}
+            width: available
+            label: jk
+            lightModeStyleName: base
+            darkModeStyleName: base
+            swipe:
+              - action:
+                  character: {char: '"'}
+                label: “”
+                processByRIME: true
+                direction: up
+              - action:
+                  character: {char: j}
+                processByRIME: true
+                direction: left
+              - action:
+                  character: {char: k}
+                processByRIME: true
+                direction: right
+            callout:
+              - action:
+                  symbol: {char: j}
+              - action:
+                  symbol: {char: J}
+              - action:
+                  symbol: {char: k}
+              - action:
+                  symbol: {char: K}
+          - action:
+              character: {char: l}
+            width: available
+            lightModeStyleName: base
+            darkModeStyleName: base
+            swipe:
+              - action:
+                  character: {char: "'"}
+                label: ‘’
+                processByRIME: true
+                direction: up
+            callout:
+              - action:
+                  symbol: {char: l}
+              - action:
+                  symbol: {char: L}
+          - action: none
+            width: {percentage: 0.05}
+      - keys:
+          - action: shift
+            width: {percentage: 0.13}
+          - action: none
+            width: {percentage: 0.02}
+          - action:
+              character: {char: z}
+            width: available
+            lightModeStyleName: base
+            darkModeStyleName: base
+            swipe:
+              - action:
+                  character: {char: 、}
+                direction: up
+            callout:
+              - action:
+                  symbol: {char: z}
+              - action:
+                  symbol: {char: Z}
+          - action:
+              character: {char: x}
+            width: available
+            label: xc
+            lightModeStyleName: base
+            darkModeStyleName: base
+            swipe:
+              - action:
+                  character: {char: .}
+                direction: up
+              - action:
+                  character: {char: …}
+                label: …
+                processByRIME: true
+                direction: down
+              - action:
+                  character: {char: x}
+                processByRIME: true
+                direction: left
+              - action:
+                  character: {char: c}
+                processByRIME: true
+                direction: right
+            callout:
+              - action:
+                  symbol: {char: x}
+              - action:
+                  symbol: {char: X}
+              - action:
+                  symbol: {char: c}
+              - action:
+                  symbol: {char: C}
+          - action:
+              character: {char: v}
+            width: available
+            lightModeStyleName: base
+            darkModeStyleName: base
+            swipe:
+              - action:
+                  character: {char: ：}
+                label: ":"
+                direction: up
+              - action:
+                  character: {char: ；}
+                label: ;
+                direction: down
+            callout:
+              - action:
+                  symbol: {char: v}
+              - action:
+                  symbol: {char: V}
+          - action:
+              character: {char: b}
+            width: available
+            label: bn
+            lightModeStyleName: base
+            darkModeStyleName: base
+            swipe:
+              - action:
+                  character: {char: ，}
+                direction: up
+              - action:
+                  character: {char: 。}
+                direction: down
+              - action:
+                  character: {char: b}
+                processByRIME: true
+                direction: left
+              - action:
+                  character: {char: n}
+                processByRIME: true
+                direction: right
+            callout:
+              - action:
+                  symbol: {char: b}
+              - action:
+                  symbol: {char: B}
+              - action:
+                  symbol: {char: n}
+              - action:
+                  symbol: {char: N}
+          - action:
+              character: {char: m}
+            width: available
+            lightModeStyleName: base
+            darkModeStyleName: base
+            swipe:
+              - action:
+                  character: {char: ？}
+                label: "?"
+                direction: up
+              - action:
+                  character: {char: ！}
+                label: "!"
+                direction: down
+            callout:
+              - action:
+                  symbol: {char: m}
+              - action:
+                  symbol: {char: M}
+          - action: none
+            width: {percentage: 0.02}
+          - action: backspace
+            width: {percentage: 0.13}
+            swipe:
+              - action:
+                  shortcutCommand: "#重输"
+                direction: left
+      - keys:
+          - action:
+              keyboardType: 数字
+            width: {percentage: 0.125}
+            label: {systemImageName: numbers}
+            swipe:
+              - action:
+                  keyboardType: emojis
+                label: ◡̈
+                direction: right
+            callout:
+              - action:
+                  keyboardType: emojis
+                label: ◡̈
+          - action: nextKeyboard
+            width: {percentage: 0.125}
+          - action: space
+            width: available
+            swipe:
+              - action:
+                  shortcutCommand:
+                    sendKeys: {keys: "Control+b"}
+                direction: left
+              - action:
+                  shortcutCommand:
+                    sendKeys: {keys: "Control+f"}
+                direction: right
+          - action:
+              keyboardType: 英文
+            width: {percentage: 0.125}
+            label: EN
+            callout:
+              - action:
+                  shortcutCommand: "#简繁切换"
+                label: 繁
+              - action:
+                  shortcutCommand: "#方案切换"
+                label: 㞢
+          - action: enter
+            width: {percentage: 0.15}
+            label: {systemImageName: return}
+            callout:
+              - action:
+                  shortcutCommand: "#复制"
+                label: 复制
+              - action:
+                  shortcutCommand: "#剪切"
+                label: 剪切
+              - action:
+                  shortcutCommand: "#粘贴"
+                label: 粘贴
+              - action:
+                  shortcutCommand: "#撤销"
+                label: 撤销
+              - action:
+                  shortcutCommand: "#重做"
+                label: 重做
+    buttonInsets:
+      left: 3
+      bottom: 4
+      top: 6
+      right: 3
+    keyStyle:
+      base:
+        name: base
+        cornerRadius: 8
+        fontSize: 18
+        swipeFontSize: 12
+
+  - name: 英文
+    isPrimary: true
+    rows:
+      - keys:
+          - action:
+              character: {char: q}
+            width: available
+            processByRIME: false
+            swipe:
+              - action:
+                  character: {char: Q}
+                display: false
+                direction: up
+          - action:
+              character: {char: w}
+            processByRIME: false
+            width: available
+            swipe:
+              - action:
+                  character: {char: W}
+                display: false
+                direction: up
+          - action:
+              character: {char: e}
+            processByRIME: false
+            width: available
+            swipe:
+              - action:
+                  character: {char: E}
+                display: false
+                direction: up
+            callout:
+              - action:
+                  symbol: {char: e}
+              - action:
+                  symbol: {char: é}
+              - action:
+                  symbol: {char: è}
+              - action:
+                  symbol: {char: ë}
+              - action:
+                  symbol: {char: É}
+              - action:
+                  symbol: {char: È}
+              - action:
+                  symbol: {char: Ë}
+          - action:
+              character: {char: r}
+            processByRIME: false
+            width: available
+            swipe:
+              - action:
+                  character: {char: R}
+                display: false
+                direction: up
+          - action:
+              character: {char: t}
+            processByRIME: false
+            width: available
+            swipe:
+              - action:
+                  character: {char: T}
+                display: false
+                direction: up
+          - action:
+              character: {char: y}
+            processByRIME: false
+            width: available
+            swipe:
+              - action:
+                  character: {char: Y}
+                display: false
+                direction: up
+          - action:
+              character: {char: u}
+            processByRIME: false
+            width: available
+            swipe:
+              - action:
+                  character: {char: U}
+                display: false
+                direction: up
+            callout:
+              - action:
+                  symbol: {char: u}
+              - action:
+                  symbol: {char: ü}
+              - action:
+                  symbol: {char: Ü}
+          - action:
+              character: {char: i}
+            processByRIME: false
+            width: available
+            swipe:
+              - action:
+                  character: {char: I}
+                display: false
+                direction: up
+          - action:
+              character: {char: o}
+            processByRIME: false
+            width: available
+            swipe:
+              - action:
+                  character: {char: O}
+                display: false
+                direction: up
+            callout:
+              - action:
+                  symbol: {char: o}
+              - action:
+                  symbol: {char: ö}
+              - action:
+                  symbol: {char: Ö}
+          - action:
+              character: {char: p}
+            processByRIME: false
+            width: available
+            swipe:
+              - action:
+                  character: {char: P}
+                display: false
+                direction: up
+      - keys:
+          - action: none
+            width: {percentage: 0.05}
+          - action:
+              character: {char: a}
+            processByRIME: false
+            width: available
+            swipe:
+              - action:
+                  character: {char: A}
+                display: false
+                direction: up
+            callout:
+              - action:
+                  symbol: {char: a}
+              - action:
+                  symbol: {char: ä}
+              - action:
+                  symbol: {char: Ä}
+          - action:
+              character: {char: s}
+            processByRIME: false
+            width: available
+            swipe:
+              - action:
+                  character: {char: S}
+                display: false
+                direction: up
+            callout:
+              - action:
+                  symbol: {char: s}
+              - action:
+                  symbol: {char: ß}
+          - action:
+              character: {char: d}
+            processByRIME: false
+            width: available
+            swipe:
+              - action:
+                  character: {char: D}
+                display: false
+                direction: up
+          - action:
+              character: {char: f}
+            processByRIME: false
+            width: available
+            swipe:
+              - action:
+                  character: {char: F}
+                display: false
+                direction: up
+          - action:
+              character: {char: g}
+            processByRIME: false
+            width: available
+            swipe:
+              - action:
+                  character: {char: G}
+                display: false
+                direction: up
+          - action:
+              character: {char: h}
+            processByRIME: false
+            width: available
+            swipe:
+              - action:
+                  character: {char: H}
+                display: false
+                direction: up
+          - action:
+              character: {char: j}
+            processByRIME: false
+            width: available
+            swipe:
+              - action:
+                  character: {char: J}
+                display: false
+                direction: up
+          - action:
+              character: {char: k}
+            processByRIME: false
+            width: available
+            swipe:
+              - action:
+                  character: {char: K}
+                display: false
+                direction: up
+          - action:
+              character: {char: l}
+            processByRIME: false
+            width: available
+            swipe:
+              - action:
+                  character: {char: L}
+                display: false
+                direction: up
+          - action: none
+            width: {percentage: 0.05}
+      - keys:
+          - action: shift
+            width: {percentage: 0.13}
+          - action: none
+            width: {percentage: 0.02}
+          - action:
+              character: {char: z}
+            processByRIME: false
+            width: available
+            swipe:
+              - action:
+                  character: {char: Z}
+                display: false
+                direction: up
+          - action:
+              character: {char: x}
+            processByRIME: false
+            width: available
+            swipe:
+              - action:
+                  character: {char: X}
+                display: false
+                direction: up
+          - action:
+              character: {char: c}
+            processByRIME: false
+            width: available
+            swipe:
+              - action:
+                  character: {char: C}
+                display: false
+                direction: up
+          - action:
+              character: {char: v}
+            processByRIME: false
+            width: available
+            swipe:
+              - action:
+                  character: {char: V}
+                display: false
+                direction: up
+          - action:
+              character: {char: b}
+            processByRIME: false
+            width: available
+            swipe:
+              - action:
+                  character: {char: B}
+                display: false
+                direction: up
+          - action:
+              character: {char: n}
+            processByRIME: false
+            width: available
+            swipe:
+              - action:
+                  character: {char: N}
+                display: false
+                direction: up
+            callout:
+              - action:
+                  symbol: {char: n}
+              - action:
+                  symbol: {char: ñ}
+              - action:
+                  symbol: {char: Ñ}
+          - action:
+              character: {char: m}
+            processByRIME: false
+            width: available
+            swipe:
+              - action:
+                  character: {char: M}
+                display: false
+                direction: up
+          - action: none
+            width: {percentage: 0.02}
+          - action: backspace
+            width: {percentage: 0.13}
+      - keys:
+          - action:
+              keyboardType: 数字_EN
+            width: {percentage: 0.125}
+            label: {systemImageName: numbers}
+            swipe:
+              - action:
+                  keyboardType: emojis
+                label: ◡̈
+                direction: right
+            callout:
+              - action:
+                  keyboardType: emojis
+                label: ◡̈
+          - action: nextKeyboard
+            width: {percentage: 0.125}
+          - action: space
+            width: available
+            label: space
+          - action:
+              character: {char: ","}
+            processByRIME: false
+            width: {percentage: 0.1}
+            swipe:
+              - action:
+                  character: {char: .}
+                direction: up
+            callout:
+              - action:
+                  symbol: {char: ’}
+              - action:
+                  symbol: {char: .}
+              - action:
+                  symbol: {char: ","}
+          - action:
+              keyboardType: 18键
+            width: {percentage: 0.125}
+            label: 中
+            callout:
+              - action:
+                  shortcutCommand: "#简繁切换"
+                label: 繁
+              - action:
+                  shortcutCommand: "#方案切换"
+                label: 㞢
+          - action: enter
+            width: {percentage: 0.15}
+            label: {systemImageName: return}
+            callout:
+              - action:
+                  shortcutCommand: "#复制"
+                label: 复制
+              - action:
+                  shortcutCommand: "#剪切"
+                label: 剪切
+              - action:
+                  shortcutCommand: "#粘贴"
+                label: 粘贴
+              - action:
+                  shortcutCommand: "#撤销"
+                label: 撤销
+              - action:
+                  shortcutCommand: "#重做"
+                label: 重做
+    buttonInsets:
+      left: 3
+      bottom: 4
+      top: 6
+      right: 3
+
+  - name: 数字
+    rows:
+      - keys:
+          - action:
+              character: {char: "1"}
+            width: available
+          - action:
+              character: {char: "2"}
+            width: available
+          - action:
+              character: {char: "3"}
+            width: available
+          - action:
+              character: {char: "4"}
+            width: available
+          - action:
+              character: {char: "5"}
+            width: available
+          - action:
+              character: {char: "6"}
+            width: available
+          - action:
+              character: {char: "7"}
+            width: available
+          - action:
+              character: {char: "8"}
+            width: available
+          - action:
+              character: {char: "9"}
+            width: available
+          - action:
+              character: {char: "0"}
+            width: available
+      - keys:
+          - action:
+              character: {char: "-"}
+            width: available
+            swipe:
+              - action:
+                  character: {char: "-"}
+                direction: up
+                display: false
+              - action:
+                  character: {char: _}
+                direction: up
+                display: false
+            callout:
+              - action:
+                  symbol: {char: "-"}
+              - action:
+                  symbol: {char: —}
+              - action:
+                  symbol: {char: ―}
+              - action:
+                  symbol: {char: ——}
+              - action:
+                  symbol: {char: _}
+          - action:
+              character: {char: /}
+            width: available
+            swipe:
+              - action:
+                  character: {char: /}
+                direction: up
+                display: false
+              - action:
+                  character: {char: \}
+                direction: down
+                display: false
+            callout:
+              - action:
+                  symbol: {char: /}
+              - action:
+                  symbol: {char: \}
+          - action:
+              character: {char: ":"}
+            width: available
+            swipe:
+              - action:
+                  character: {char: ":"}
+                direction: up
+                display: false
+            callout:
+              - action:
+                  symbol: {char: ":"}
+              - action:
+                  character: {char: ：}
+          - action:
+              character: {char: ;}
+            width: available
+            swipe:
+              - action:
+                  character: {char: ;}
+                direction: up
+                display: false
+            callout:
+              - action:
+                  symbol: {char: ;}
+              - action:
+                  character: {char: ；}
+          - action:
+              character: {char: (}
+            width: available
+            swipe:
+              - action:
+                  character: {char: (}
+                direction: up
+                display: false
+            callout:
+              - action:
+                  symbol: {char: (}
+              - action:
+                  character: {char: （}
+          - action:
+              character: {char: )}
+            width: available
+            swipe:
+              - action:
+                  character: {char: )}
+                direction: up
+                display: false
+            callout:
+              - action:
+                  symbol: {char: )}
+              - action:
+                  character: {char: ）}
+          - action:
+              character: {char: $}
+            width: available
+            callout:
+              - action:
+                  symbol: {char: $}
+              - action:
+                  symbol: {char: ¥}
+              - action:
+                  symbol: {char: €}
+              - action:
+                  symbol: {char: £}
+          - action:
+              character: {char: "&"}
+            width: available
+          - action:
+              character: {char: "@"}
+            width: available
+          - action:
+              character: {char: '"'}
+            width: available
+            swipe:
+              - action:
+                  character: {char: '"'}
+                direction: up
+                display: false
+            callout:
+              - action:
+                  symbol: {char: '"'}
+              - action:
+                  character: {char: “}
+              - action:
+                  character: {char: ”}
+              - action:
+                  character: {char: „}
+              - action:
+                  character: {char: «}
+              - action:
+                  character: {char: »}
+      - keys:
+          - action:
+              keyboardType: 符号
+            width: {percentage: 0.13}
+            label: "#+="
+          - action: none
+            width: {percentage: 0.02}
+          - action:
+              character: {char: .}
+            width: available
+            label: 。
+            swipe:
+              - action:
+                  character: {char: .}
+                direction: up
+                display: false
+              - action:
+                  character: {char: …}
+                direction: down
+                display: false
+            callout:
+              - action:
+                  symbol: {char: .}
+              - action:
+                  character: {char: 。}
+              - action:
+                  character: {char: …}
+          - action:
+              character: {char: ","}
+            width: available
+            label: ，
+            swipe:
+              - action:
+                  character: {char: ","}
+                direction: up
+                display: false
+            callout:
+              - action:
+                  symbol: {char: ","}
+              - action:
+                  character: {char: ，}
+              - action:
+                  character: {char: 、}
+          - action:
+              character: {char: "?"}
+            width: available
+            swipe:
+              - action:
+                  character: {char: "?"}
+                direction: up
+                display: false
+            callout:
+              - action:
+                  symbol: {char: "?"}
+              - action:
+                  character: {char: ？}
+          - action:
+              character: {char: "!"}
+            width: available
+            swipe:
+              - action:
+                  character: {char: "!"}
+                direction: up
+                display: false
+            callout:
+              - action:
+                  symbol: {char: "!"}
+              - action:
+                  character: {char: ！}
+          - action:
+              character: {char: "'"}
+            width: available
+            swipe:
+              - action:
+                  character: {char: "'"}
+                direction: up
+                display: false
+            callout:
+              - action:
+                  symbol: {char: "'"}
+              - action:
+                  character: {char: ‘}
+              - action:
+                  character: {char: ’}
+              - action:
+                  character: {char: ‚}
+              - action:
+                  character: {char: "`"}
+          - action: none
+            width: {percentage: 0.02}
+          - action: backspace
+            width: {percentage: 0.13}
+      - keys:
+          - action:
+              keyboardType: 18键
+            width: {percentage: 0.125}
+            label: {systemImageName: characters.uppercase}
+          - action: nextKeyboard
+            width: {percentage: 0.125}
+          - action: space
+            width: available
+            label: space
+          - action: enter
+            width: {percentage: 0.2}
+            label: {systemImageName: return}
+            callout:
+              - action:
+                  shortcutCommand: "#复制"
+                label: 复制
+              - action:
+                  shortcutCommand: "#剪切"
+                label: 剪切
+              - action:
+                  shortcutCommand: "#粘贴"
+                label: 粘贴
+              - action:
+                  shortcutCommand: "#撤销"
+                label: 撤销
+              - action:
+                  shortcutCommand: "#重做"
+                label: 重做
+    buttonInsets:
+      left: 3
+      bottom: 4
+      top: 6
+      right: 3
+
+  - name: 符号
+    rows:
+      - keys:
+          - action:
+              character: {char: 「}
+            width: available
+            processByRIME: false
+            swipe:
+              - action:
+                  character: {char: "["}
+                direction: up
+                display: false
+            callout:
+              - action:
+                  symbol: {char: "["}
+              - action:
+                  character: {char: 「}
+              - action:
+                  character: {char: 『}
+              - action:
+                  character: {char: 【}
+          - action:
+              character: {char: 」}
+            width: available
+            processByRIME: false
+            swipe:
+              - action:
+                  character: {char: "]"}
+                direction: up
+                display: false
+            callout:
+              - action:
+                  symbol: {char: "]"}
+              - action:
+                  character: {char: 」}
+              - action:
+                  character: {char: 』}
+              - action:
+                  character: {char: 】}
+          - action:
+              character: {char: "{"}
+            width: available
+            processByRIME: false
+          - action:
+              character: {char: "}"}
+            width: available
+            processByRIME: false
+          - action:
+              character: {char: "#"}
+            width: available
+          - action:
+              character: {char: "%"}
+            width: available
+          - action:
+              character: {char: ^}
+            width: available
+            processByRIME: false
+          - action:
+              character: {char: "*"}
+            width: available
+            processByRIME: false
+          - action:
+              character: {char: +}
+            width: available
+            processByRIME: false
+          - action:
+              character: {char: =}
+            width: available
+            processByRIME: false
+      - keys:
+          - action:
+              character: {char: _}
+            width: available
+            processByRIME: false
+          - action:
+              character: {char: \}
+            width: available
+          - action:
+              character: {char: "|"}
+            width: available
+            processByRIME: false
+          - action:
+              character: {char: "~"}
+            width: available
+          - action:
+              character: {char: <}
+            width: available
+            label: 《
+            swipe:
+              - action:
+                  character: {char: <}
+                direction: up
+                display: false
+            callout:
+              - action:
+                  symbol: {char: <}
+              - action:
+                  character: {char: 《}
+              - action:
+                  character: {char: 〈}
+          - action:
+              character: {char: ">"}
+            width: available
+            label: 》
+            swipe:
+              - action:
+                  character: {char: ">"}
+                direction: up
+                display: false
+            callout:
+              - action:
+                  symbol: {char: ">"}
+              - action:
+                  character: {char: 》}
+              - action:
+                  character: {char: 〉}
+          - action:
+              character: {char: €}
+            width: available
+          - action:
+              character: {char: £}
+            width: available
+          - action:
+              character: {char: ￥}
+            width: available
+          - action:
+              character: {char: •}
+            width: available
+            swipe:
+              - action:
+                  character: {char: "`"}
+                direction: up
+                display: false
+            callout:
+              - action:
+                  symbol: {char: •}
+              - action:
+                  symbol: {char: "`"}
+      - keys:
+          - action:
+              keyboardType: 数字
+            width: {percentage: 0.13}
+            label: {systemImageName: numbers}
+          - action: none
+            width: {percentage: 0.02}
+          - action:
+              character: {char: .}
+            width: available
+            label: 。
+            swipe:
+              - action:
+                  character: {char: .}
+                direction: up
+                display: false
+            callout:
+              - action:
+                  symbol: {char: .}
+              - action:
+                  character: {char: 。}
+              - action:
+                  character: {char: …}
+          - action:
+              character: {char: ","}
+            width: available
+            swipe:
+              - action:
+                  character: {char: ","}
+                direction: up
+                display: false
+            callout:
+              - action:
+                  symbol: {char: ","}
+              - action:
+                  character: {char: ，}
+              - action:
+                  character: {char: 、}
+          - action:
+              character: {char: "?"}
+            width: available
+            swipe:
+              - action:
+                  character: {char: "?"}
+                direction: up
+                display: false
+            callout:
+              - action:
+                  symbol: {char: "?"}
+              - action:
+                  character: {char: ？}
+          - action:
+              character: {char: "!"}
+            width: available
+            swipe:
+              - action:
+                  character: {char: "!"}
+                direction: up
+                display: false
+            callout:
+              - action:
+                  symbol: {char: "!"}
+              - action:
+                  character: {char: ！}
+          - action:
+              character: {char: "'"}
+            width: available
+            swipe:
+              - action:
+                  character: {char: "'"}
+                direction: up
+                display: false
+            callout:
+              - action:
+                  symbol: {char: "'"}
+              - action:
+                  character: {char: ‘}
+              - action:
+                  character: {char: ’}
+              - action:
+                  character: {char: ‚}
+              - action:
+                  symbol: {char: "`"}
+          - action: none
+            width: {percentage: 0.02}
+          - action: backspace
+            width: {percentage: 0.13}
+      - keys:
+          - action:
+              keyboardType: 18键
+            width: {percentage: 0.125}
+            label: {systemImageName: characters.uppercase}
+          - action: nextKeyboard
+            width: {percentage: 0.125}
+          - action: space
+            width: available
+            label: space
+          - action: enter
+            width: {percentage: 0.2}
+            label: {systemImageName: return}
+            callout:
+              - action:
+                  shortcutCommand: "#复制"
+                label: 复制
+              - action:
+                  shortcutCommand: "#剪切"
+                label: 剪切
+              - action:
+                  shortcutCommand: "#粘贴"
+                label: 粘贴
+              - action:
+                  shortcutCommand: "#撤销"
+                label: 撤销
+              - action:
+                  shortcutCommand: "#重做"
+                label: 重做
+    buttonInsets:
+      left: 3
+      bottom: 4
+      top: 6
+      right: 3
+
+  - name: 数字_EN
+    rows:
+      - keys:
+          - action:
+              character: {char: "1"}
+            width: available
+          - action:
+              character: {char: "2"}
+            width: available
+          - action:
+              character: {char: "3"}
+            width: available
+          - action:
+              character: {char: "4"}
+            width: available
+          - action:
+              character: {char: "5"}
+            width: available
+          - action:
+              character: {char: "6"}
+            width: available
+          - action:
+              character: {char: "7"}
+            width: available
+          - action:
+              character: {char: "8"}
+            width: available
+          - action:
+              character: {char: "9"}
+            width: available
+          - action:
+              character: {char: "0"}
+            width: available
+      - keys:
+          - action:
+              character: {char: "-"}
+            width: available
+            swipe:
+              - action:
+                  character: {char: _}
+                direction: down
+                display: false
+            callout:
+              - action:
+                  symbol: {char: "-"}
+              - action:
+                  character: {char: —}
+              - action:
+                  character: {char: ―}
+              - action:
+                  character: {char: ——}
+              - action:
+                  character: {char: _}
+          - action:
+              character: {char: /}
+            width: available
+            processByRIME: false
+            swipe:
+              - action:
+                  character: {char: /}
+                direction: up
+                display: false
+              - action:
+                  character: {char: \}
+                processByRIME: false
+                direction: down
+                display: false
+            callout:
+              - action:
+                  symbol: {char: /}
+              - action:
+                  character: {char: \}
+          - action:
+              character: {char: ":"}
+            width: available
+            processByRIME: false
+            swipe:
+              - action:
+                  character: {char: ":"}
+                direction: up
+                display: false
+            callout:
+              - action:
+                  symbol: {char: ":"}
+              - action:
+                  character: {char: ：}
+          - action:
+              character: {char: ;}
+            width: available
+            processByRIME: false
+            swipe:
+              - action:
+                  character: {char: ;}
+                direction: up
+                display: false
+            callout:
+              - action:
+                  symbol: {char: ;}
+              - action:
+                  character: {char: ；}
+          - action:
+              character: {char: (}
+            width: available
+            processByRIME: false
+            callout:
+              - action:
+                  symbol: {char: (}
+              - action:
+                  character: {char: （}
+          - action:
+              character: {char: )}
+            width: available
+            processByRIME: false
+            callout:
+              - action:
+                  symbol: {char: )}
+              - action:
+                  character: {char: ）}
+          - action:
+              character: {char: $}
+            width: available
+            processByRIME: false
+            callout:
+              - action:
+                  symbol: {char: $}
+              - action:
+                  character: {char: ¥}
+              - action:
+                  character: {char: €}
+              - action:
+                  character: {char: £}
+          - action:
+              character: {char: "&"}
+            width: available
+            processByRIME: false
+          - action:
+              character: {char: "@"}
+            width: available
+          - action:
+              character: {char: '"'}
+            width: available
+            swipe:
+              - action:
+                  character: {char: '"'}
+                direction: up
+                display: false
+            callout:
+              - action:
+                  symbol: {char: '"'}
+              - action:
+                  character: {char: “}
+              - action:
+                  character: {char: ”}
+              - action:
+                  character: {char: „}
+              - action:
+                  character: {char: «}
+              - action:
+                  character: {char: »}
+      - keys:
+          - action:
+              keyboardType: 符号_EN
+            width: {percentage: 0.13}
+            label: "#+="
+          - action: none
+            width: {percentage: 0.02}
+          - action:
+              character: {char: .}
+            processByRIME: false
+            width: available
+            swipe:
+              - action:
+                  character: {char: .}
+                direction: up
+                display: false
+              - action:
+                  character: {char: …}
+                processByRIME: false
+                direction: down
+                display: false
+            callout:
+              - action:
+                  symbol: {char: .}
+              - action:
+                  character: {char: 。}
+              - action:
+                  character: {char: …}
+          - action:
+              character: {char: ","}
+            width: available
+            processByRIME: false
+            swipe:
+              - action:
+                  character: {char: ","}
+                direction: up
+                display: false
+            callout:
+              - action:
+                  symbol: {char: ","}
+              - action:
+                  character: {char: ，}
+              - action:
+                  character: {char: 、}
+          - action:
+              character: {char: "?"}
+            width: available
+            processByRIME: false
+            swipe:
+              - action:
+                  character: {char: "?"}
+                direction: up
+                display: false
+            callout:
+              - action:
+                  symbol: {char: "?"}
+              - action:
+                  character: {char: ？}
+          - action:
+              character: {char: "!"}
+            width: available
+            processByRIME: false
+            swipe:
+              - action:
+                  character: {char: "!"}
+                direction: up
+                display: false
+            callout:
+              - action:
+                  symbol: {char: "!"}
+              - action:
+                  character: {char: ！}
+          - action:
+              character: {char: ’}
+            width: available
+            processByRIME: false
+            swipe:
+              - action:
+                  character: {char: "'"}
+                direction: up
+                display: false
+              - action:
+                  character: {char: "'"}
+                direction: down
+                display: false
+            callout:
+              - action:
+                  symbol: {char: "'"}
+              - action:
+                  character: {char: ‘}
+              - action:
+                  character: {char: ’}
+              - action:
+                  character: {char: ‚}
+              - action:
+                  character: {char: "`"}
+          - action: none
+            width: {percentage: 0.02}
+          - action: backspace
+            width: {percentage: 0.13}
+      - keys:
+          - action:
+              keyboardType: 英文
+            width: {percentage: 0.125}
+            label: {systemImageName: characters.uppercase}
+          - action: nextKeyboard
+            width: {percentage: 0.125}
+          - action:
+              character: {char: " "}
+            width: available
+          - action: enter
+            width: {percentage: 0.2}
+            label: {systemImageName: return}
+            callout:
+              - action:
+                  shortcutCommand: "#复制"
+                label: 复制
+              - action:
+                  shortcutCommand: "#剪切"
+                label: 剪切
+              - action:
+                  shortcutCommand: "#粘贴"
+                label: 粘贴
+              - action:
+                  shortcutCommand: "#撤销"
+                label: 撤销
+              - action:
+                  shortcutCommand: "#重做"
+                label: 重做
+    buttonInsets:
+      left: 3
+      bottom: 4
+      top: 6
+      right: 3
+
+  - name: 符号_EN
+    rows:
+      - keys:
+          - action:
+              character: {char: "["}
+            width: available
+            processByRIME: false
+            swipe:
+              - action:
+                  character: {char: "["}
+                direction: up
+                display: false
+            callout:
+              - action:
+                  symbol: {char: "["}
+              - action:
+                  character: {char: 「}
+              - action:
+                  character: {char: 『}
+              - action:
+                  character: {char: 【}
+          - action:
+              character: {char: "]"}
+            width: available
+            processByRIME: false
+            swipe:
+              - action:
+                  character: {char: "]"}
+                direction: up
+                display: false
+            callout:
+              - action:
+                  symbol: {char: "]"}
+              - action:
+                  character: {char: 」}
+              - action:
+                  character: {char: 』}
+              - action:
+                  character: {char: 】}
+          - action:
+              character: {char: "{"}
+            width: available
+            processByRIME: false
+          - action:
+              character: {char: "}"}
+            width: available
+            processByRIME: false
+          - action:
+              character: {char: "#"}
+            width: available
+            processByRIME: false
+          - action:
+              character: {char: "%"}
+            width: available
+            processByRIME: false
+          - action:
+              character: {char: ^}
+            width: available
+            processByRIME: false
+          - action:
+              character: {char: "*"}
+            width: available
+            processByRIME: false
+          - action:
+              character: {char: +}
+            width: available
+            processByRIME: false
+          - action:
+              character: {char: =}
+            width: available
+            processByRIME: false
+      - keys:
+          - action:
+              character: {char: _}
+            width: available
+            processByRIME: false
+          - action:
+              character: {char: \}
+            width: available
+          - action:
+              character: {char: "|"}
+            width: available
+            processByRIME: false
+          - action:
+              character: {char: "~"}
+            width: available
+            processByRIME: false
+          - action:
+              character: {char: <}
+            width: available
+            processByRIME: false
+            swipe:
+              - action:
+                  character: {char: <}
+                direction: up
+                display: false
+            callout:
+              - action:
+                  symbol: {char: <}
+              - action:
+                  character: {char: 《}
+              - action:
+                  character: {char: 〈}
+          - action:
+              character: {char: ">"}
+            width: available
+            processByRIME: false
+            swipe:
+              - action:
+                  character: {char: ">"}
+                direction: up
+                display: false
+            callout:
+              - action:
+                  symbol: {char: ">"}
+              - action:
+                  character: {char: 》}
+              - action:
+                  character: {char: 〉}
+          - action:
+              character: {char: €}
+            width: available
+          - action:
+              character: {char: £}
+            width: available
+          - action:
+              character: {char: ￥}
+            width: available
+          - action:
+              character: {char: "`"}
+            width: available
+            processByRIME: false
+            swipe:
+              - action:
+                  character: {char: "`"}
+                direction: up
+                display: false
+            callout:
+              - action:
+                  symbol: {char: •}
+              - action:
+                  character: {char: "`"}
+      - keys:
+          - action:
+              keyboardType: 数字_EN
+            width: {percentage: 0.13}
+            label: {systemImageName: numbers}
+          - action: none
+            width: {percentage: 0.02}
+          - action:
+              character: {char: .}
+            width: available
+            processByRIME: false
+            swipe:
+              - action:
+                  character: {char: .}
+                direction: up
+                display: false
+              - action:
+                  character: {char: …}
+                processByRIME: false
+                direction: down
+                display: false
+            callout:
+              - action:
+                  symbol: {char: .}
+              - action:
+                  character: {char: 。}
+              - action:
+                  character: {char: …}
+          - action:
+              character: {char: ","}
+            width: available
+            processByRIME: false
+            swipe:
+              - action:
+                  character: {char: ","}
+                direction: up
+                display: false
+            callout:
+              - action:
+                  symbol: {char: ","}
+              - action:
+                  character: {char: ，}
+              - action:
+                  character: {char: 、}
+          - action:
+              character: {char: "?"}
+            width: available
+            processByRIME: false
+            swipe:
+              - action:
+                  character: {char: "?"}
+                direction: up
+                display: false
+            callout:
+              - action:
+                  symbol: {char: "?"}
+              - action:
+                  character: {char: ？}
+          - action:
+              character: {char: "!"}
+            width: available
+            processByRIME: false
+            swipe:
+              - action:
+                  character: {char: "!"}
+                direction: up
+                display: false
+            callout:
+              - action:
+                  symbol: {char: "!"}
+              - action:
+                  character: {char: ！}
+          - action:
+              character: {char: "'"}
+            width: available
+            swipe:
+              - action:
+                  character: {char: "'"}
+                direction: up
+                display: false
+            callout:
+              - action:
+                  symbol: {char: "'"}
+              - action:
+                  character: {char: ‘}
+              - action:
+                  character: {char: ’}
+              - action:
+                  character: {char: ‚}
+              - action:
+                  character: {char: "`"}
+          - action: none
+            width: {percentage: 0.02}
+          - action: backspace
+            width: {percentage: 0.13}
+      - keys:
+          - action:
+              keyboardType: 英文
+            width: {percentage: 0.125}
+            label: {systemImageName: characters.uppercase}
+          - action: nextKeyboard
+            width: {percentage: 0.125}
+          - action:
+              character: {char: " "}
+            width: available
+          - action: enter
+            width: {percentage: 0.2}
+            label: {systemImageName: return}
+            callout:
+              - action:
+                  shortcutCommand: "#复制"
+                label: 复制
+              - action:
+                  shortcutCommand: "#剪切"
+                label: 剪切
+              - action:
+                  shortcutCommand: "#粘贴"
+                label: 粘贴
+              - action:
+                  shortcutCommand: "#撤销"
+                label: 撤销
+              - action:
+                  shortcutCommand: "#重做"
+                label: 重做
+    buttonInsets:
+      left: 3
+      bottom: 4
+      top: 6
+      right: 3
