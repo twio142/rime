@@ -7,6 +7,7 @@
 patch:
   schema_list:
     - schema: rime_frost_double_pinyin_flypy
+    - schema: rime_frost_flypy_18
   menu/page_size: 9
 
   ascii_composer/switch_key/Shift_R: inline_ascii
