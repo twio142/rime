@@ -41,3 +41,5 @@ others/知频_当前词库缺失_4字及以上.txt
 data/
 __pycache__/
 *.pyc
+
+.github/
