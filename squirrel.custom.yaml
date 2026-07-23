@@ -1,6 +1,7 @@
 patch:
   show_notifications_when: appropriate     # 状态通知，可设为全开（always）全关（never）
-  us_keyboard_layout: true                 # 美式键盘布局
+  keyboard_layout: com.apple.keylayout.USExtended
+  status_icon/show: false                  # 状态栏图标
   style/horizontal: false                  # 候选词竖排
   style/candidate_list_layout: stacked     # stacked | linear  候选项排列方向
   style/text_orientation: horizontal       # horizontal | vertical  文字排列方向
