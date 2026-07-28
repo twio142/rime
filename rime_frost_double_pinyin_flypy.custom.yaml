@@ -12,11 +12,74 @@ patch:
     - name: emoji
       states: [🫥, 😐]
       reset: 1
+    - name: pin_cand           # 手动置顶，常开
+      reset: 1
 
   translator/keep_comments: false
   translator/preedit_format: []
 
-  engine/translators/@after 2: lua_translator@*cloud*translator
+  engine/translators/+:
+    - lua_translator@*cloud*translator
+    - table_translator@private_phrase
 
   engine/processors/@before 1: lua_processor@*switcher
-  engine/processors/@after 2: lua_processor@*cloud*processor
+  engine/processors/+:
+    - lua_processor@*cloud*processor
+
+  custom_phrase/initial_quality: 1.71
+
+  private_phrase:
+    dictionary: ""
+    user_dict: private_phrase
+    db_class: stabledb
+    enable_completion: false
+    enable_sentence: false
+    initial_quality: 99
+
+  lunar: nsli
+
+  pin_cand_filter/+:
+    - aini	爱你
+    - bugcxk	不高兴
+    - deyi	得意
+    - dgyj	瞪眼
+    - fjzc	烦躁
+    - gjga	尴尬
+    - guvh	鼓掌
+    - hcda	好大
+    - hcii	好吃
+    - hdxq	害羞
+    - hehe	呵呵
+    - hg	哼
+    - hrhu	欢呼
+    - jids	激动
+    - jxyz	加油
+    - kdxb	开心
+    - kkyj	快看
+    - ky	困
+    - kzuv	口水
+    - ldya	来呀
+    - lghj	冷汗
+    - mjzu	满足
+    - qigk	奇怪
+    - qigk	奇怪
+    - tjuz	摊手
+    - tnwu	跳舞
+    - tuxp	吐血
+    - ugqi	生气
+    - ugqi	生气
+    - uvjn	睡觉
+    - vayj	眨眼
+    - vzmw	皱眉
+    - wa	哇
+    - woqr	握拳
+    - wulm	捂脸
+    - wuyu	无语
+    - wwqu	委屈
+    - wwxn	微笑
+    - xixi	嘻嘻
+    - xmvo	掀桌
+    - xxdc	吓到
+    - ye	也
+    - yo	哟
+    - zzni	揍你
