@@ -8,6 +8,9 @@ schema:
   name: 白霜小鹤-18键
   version: 2026.05.04
 
+grammar:
+  language: zh-moqi
+
 translator:
   prism: rime_frost_flypy_18
 

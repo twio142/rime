@@ -83,3 +83,16 @@ patch:
     - ye	也
     - yo	哟
     - zzni	揍你
+
+  # 使用万象语法模型，获得更自然的候选词序列
+  grammar:
+    language: wanxiang-lts-zh-hans
+    collocation_max_length: 8      # 命中的最长词组
+    collocation_min_length: 3      # 白霜词库字频较健全，建议设 3，避开二字高频词干扰
+    collocation_penalty: -10       # 对常见搭配的惩罚，负值越大越保守
+    non_collocation_penalty: -17   # 对不搭配组合的惩罚
+    weak_collocation_penalty: -24  # 对弱搭配的惩罚
+    rear_penalty: -18              # 对句尾词的惩罚，避免结构不自然
+  translator/contextual_suggestions: false  # 用模型优化输出结果。建议关闭
+  translator/max_homophones: 7     # 同音候选上限
+  translator/max_homographs: 7     # 多音字候选上限
