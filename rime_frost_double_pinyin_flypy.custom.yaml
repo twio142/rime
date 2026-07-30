@@ -7,10 +7,14 @@ patch:
       states: [简, 繁]
     - name: full_shape
       states: [􀀂, 􀀁]
-    - name: search_single_char # search.lua 的功能开关，辅码查词时是否单字优先
+    - name: search_single_char # 辅码查词时是否单字优先
       states: [词, 字]
+      reset: 1
     - name: emoji
       states: [🫥, 😐]
+      reset: 1
+    - name: prediction         # 上下文调频
+      states: [􀕧, 􀆿]
       reset: 1
     - name: pin_cand           # 手动置顶，常开
       reset: 1
@@ -18,13 +22,60 @@ patch:
   translator/keep_comments: false
   translator/preedit_format: []
 
-  engine/translators/+:
-    - lua_translator@*cloud*translator
-    - table_translator@private_phrase
+  engine/processors:
+    - lua_processor@*wanxiang.compose*processor      # C 合成字符，拦键，须在 speller 前
+    - lua_processor@*wanxiang.super_symbols*P        # 超级符号，拦数字/回车，须在 selector 前
+    - lua_processor@*wanxiang.user_predict*P         # 调频——记录上屏、学习、退格回滚、Ctrl+Del 删除
+    - lua_processor@*wanxiang.partial_commit         # 候选切割 Ctrl+1~0，须在 selector 前抢数字键
+    - lua_processor@*select_character
+    - lua_processor@*switcher
+    - ascii_composer
+    - recognizer
+    - key_binder
+    - speller
+    - punctuator
+    - selector
+    - navigator
+    - express_editor
+    - lua_processor@*cloud*processor                 # 云拼音
 
-  engine/processors/@before 1: lua_processor@*switcher
-  engine/processors/+:
-    - lua_processor@*cloud*processor
+  engine/translators:
+    - punct_translator
+    - table_translator@frost_aux
+    - script_translator
+    - lua_translator@*date_translator
+    - lua_translator@*lunar
+    - table_translator@private_phrase
+    - table_translator@custom_phrase
+    - table_translator@melt_eng
+    - table_translator@cn_en
+    - table_translator@radical_lookup
+    - lua_translator@*unicode
+    - lua_translator@*number_translator
+    - lua_translator@*wanxiang.super_symbols*T       # 超级符号库，/sym /emo 检索
+    - lua_translator@*wanxiang.compose*translator    # 合成字符，大写 C 触发
+    - lua_translator@*wanxiang.user_predict*T        # 自动联想，桌面端 no-op
+    - lua_translator@*calculator
+    - lua_translator@*force_gc
+    - lua_translator@*cloud*translator               # 云拼音
+
+  engine/filters:
+    - lua_filter@*is_in_user_dict
+    - lua_filter@*corrector
+    - reverse_lookup_filter@radical_reverse_lookup
+    - lua_filter@*autocap_filter
+    - lua_filter@*wanxiang.user_predict*F            # 调频重排，置于 pin_cand 之前（置顶 > 调频）
+    - lua_filter@*pin_cand_filter
+    - lua_filter@*reduce_english_filter
+    - lua_filter@*aux_lookup_filter
+    - simplifier@emoji
+    - simplifier@chaifen
+    - simplifier@chaifen_all
+    - simplifier@chinese_english
+    - simplifier@traditionalize
+    # - simplifier@mars
+    - lua_filter@*wanxiang.super_filter              # 成对符号/转义/兜底，末尾（作用于最终文本），uniquifier 之前
+    - uniquifier
 
   custom_phrase/initial_quality: 1.71
 
@@ -87,12 +138,37 @@ patch:
   # 使用万象语法模型，获得更自然的候选词序列
   grammar:
     language: wanxiang-lts-zh-hans
-    collocation_max_length: 8      # 命中的最长词组
-    collocation_min_length: 3      # 白霜词库字频较健全，建议设 3，避开二字高频词干扰
-    collocation_penalty: -10       # 对常见搭配的惩罚，负值越大越保守
-    non_collocation_penalty: -17   # 对不搭配组合的惩罚
-    weak_collocation_penalty: -24  # 对弱搭配的惩罚
-    rear_penalty: -18              # 对句尾词的惩罚，避免结构不自然
+    collocation_max_length: 8               # 命中的最长词组
+    collocation_min_length: 3               # 白霜词库字频较健全，建议设 3，避开二字高频词干扰
+    collocation_penalty: -10                # 对常见搭配的惩罚，负值越大越保守
+    non_collocation_penalty: -17            # 对不搭配组合的惩罚
+    weak_collocation_penalty: -24           # 对弱搭配的惩罚
+    rear_penalty: -18                       # 对句尾词的惩罚，避免结构不自然
   translator/contextual_suggestions: false  # 用模型优化输出结果。建议关闭
-  translator/max_homophones: 7     # 同音候选上限
-  translator/max_homographs: 7     # 多音字候选上限
+  translator/max_homophones: 7              # 同音候选上限
+  translator/max_homographs: 7              # 多音字候选上限
+
+  user_predict/db_name: predict             # 预测库放用户目录根，纳入 Rime 同步
+
+  # 超级符号 / 合成字符 识别正则
+  recognizer/patterns/super_sym: "^/sym[.?/][A-Za-z.]*$"
+  recognizer/patterns/super_emoji: "^/emo[.?/][A-Za-z.]*$"
+  super_symbols/prefix_emoji: /emo
+  recognizer/patterns/super_sym_pre: "^/sym[.?/]?$"
+  recognizer/patterns/super_emoji_pre: "^/emo[.?/]?$"
+  recognizer/patterns/compose: "^C.*"
+
+  paired_symbols/trigger: S
+  paired_symbols/symkey/=:
+    b: "《|》"
+    s: "‘|’"
+    ss: "'|'"
+    sss: "「|」"
+    p: "（|）"
+    pp: "(|)"
+    q: "“|”"
+    qq: '"|"'
+    qqq: "『|』"
+    r: "【|】"
+    rr: "[|]"
+    w: "[[|]]"
