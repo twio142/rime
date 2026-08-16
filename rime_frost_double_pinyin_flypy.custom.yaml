@@ -23,8 +23,6 @@ patch:
   translator/preedit_format: []
 
   engine/processors:
-    - lua_processor@*wanxiang.compose*processor      # C 合成字符，拦键，须在 speller 前
-    - lua_processor@*wanxiang.super_symbols*P        # 超级符号，拦数字/回车，须在 selector 前
     - lua_processor@*wanxiang.user_predict*P         # 调频——记录上屏、学习、退格回滚、Ctrl+Del 删除
     - lua_processor@*wanxiang.partial_commit         # 候选切割 Ctrl+1~0，须在 selector 前抢数字键
     - lua_processor@*select_character
@@ -52,8 +50,7 @@ patch:
     - table_translator@radical_lookup
     - lua_translator@*unicode
     - lua_translator@*number_translator
-    - lua_translator@*wanxiang.super_symbols*T       # 超级符号库，/sym /emo 检索
-    - lua_translator@*wanxiang.compose*translator    # 合成字符，大写 C 触发
+    - lua_translator@*wanxiang.super_symbols         # 超级符号库，/sym /emo 检索
     - lua_translator@*wanxiang.user_predict*T        # 自动联想，桌面端 no-op
     - lua_translator@*calculator
     - lua_translator@*force_gc
@@ -150,13 +147,13 @@ patch:
 
   user_predict/db_name: predict             # 预测库放用户目录根，纳入 Rime 同步
 
-  # 超级符号 / 合成字符 识别正则
-  recognizer/patterns/super_sym: "^/sym[.?/][A-Za-z.]*$"
-  recognizer/patterns/super_emoji: "^/emo[.?/][A-Za-z.]*$"
+  # 符号 / 超级符号 识别正则
+  recognizer/patterns/punct: "^/([0-9]|10|[A-Za-z]+[:;]?)$"
+  recognizer/patterns/super_sym: "^/sym[.?/][A-Za-z.]*([?/][A-Za-z.]*)?$"
+  recognizer/patterns/super_emoji: "^/emo[.?/][A-Za-z.]*([?/][A-Za-z.]*)?$"
   super_symbols/prefix_emoji: /emo
   recognizer/patterns/super_sym_pre: "^/sym[.?/]?$"
   recognizer/patterns/super_emoji_pre: "^/emo[.?/]?$"
-  recognizer/patterns/compose: "^C.*"
 
   paired_symbols/trigger: S
   paired_symbols/symkey/=:
