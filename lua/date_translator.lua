@@ -7,6 +7,21 @@ local function yield_cand(seg, text)
     yield(cand)
 end
 
+-- 本机时区偏移，形如 +08:00 / -05:00
+local function tz_offset(current_time)
+    local z = os.date('%z', current_time) -- 形如 +0800
+    if z:match('^[+-]%d%d%d%d$') then
+        return z:sub(1, 3) .. ':' .. z:sub(4, 5)
+    end
+    -- %z 不可用时，用本地时间与 UTC 的时差推算（注意保留夏令时标记）
+    local utc = os.date('!*t', current_time)
+    utc.isdst = os.date('*t', current_time).isdst
+    local diff = os.difftime(current_time, os.time(utc))
+    local sign = diff < 0 and '-' or '+'
+    diff = math.abs(diff)
+    return string.format('%s%02d:%02d', sign, math.floor(diff / 3600), math.floor(diff % 3600 / 60))
+end
+
 local M = {}
 
 function M.init(env)
@@ -44,10 +59,10 @@ function M.func(input, seg, env)
         yield_cand(seg, '礼拜' .. text)
         yield_cand(seg, '周' .. text)
 
-    -- ISO 8601/RFC 3339 的时间格式 （固定东八区）（示例 2022-01-07T20:42:51+08:00）
+    -- ISO 8601/RFC 3339 的时间格式 （本机时区）（示例 2022-01-07T20:42:51+08:00）
     elseif (input == M.datetime) then
         local current_time = os.time()
-        yield_cand(seg, os.date('%Y-%m-%dT%H:%M:%S+08:00', current_time))
+        yield_cand(seg, os.date('%Y-%m-%dT%H:%M:%S', current_time) .. tz_offset(current_time))
         yield_cand(seg, os.date('%Y-%m-%d %H:%M:%S', current_time))
         yield_cand(seg, os.date('%Y%m%d%H%M%S', current_time))
 
