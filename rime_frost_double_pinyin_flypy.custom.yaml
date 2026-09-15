@@ -75,6 +75,7 @@ patch:
     - uniquifier
 
   custom_phrase/initial_quality: 1.71
+  cn_en/initial_quality: 1.2
 
   private_phrase:
     dictionary: ""
