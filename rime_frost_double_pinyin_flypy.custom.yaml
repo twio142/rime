@@ -13,7 +13,7 @@ patch:
     - name: emoji
       states: [🫥, 😐]
       reset: 1
-    - name: prediction         # 上下文调频
+    - name: context_reorder    # 上下文调频
       states: [􀕧, 􀆿]
       reset: 1
     - name: pin_cand           # 手动置顶，常开
@@ -23,7 +23,7 @@ patch:
   translator/preedit_format: []
 
   engine/processors:
-    - lua_processor@*wanxiang.user_predict*P         # 调频——记录上屏、学习、退格回滚、Ctrl+Del 删除
+    - lua_processor@*wanxiang.context_reorder*P      # 调频——记录上屏、学习、退格回滚、Ctrl+Del 删除
     - lua_processor@*wanxiang.partial_commit         # 候选切割 Ctrl+1~0，须在 selector 前抢数字键
     - lua_processor@*select_character
     - lua_processor@*switcher
@@ -51,7 +51,6 @@ patch:
     - lua_translator@*unicode
     - lua_translator@*number_translator
     - lua_translator@*wanxiang.super_symbols         # 超级符号库，/sym /emo 检索
-    - lua_translator@*wanxiang.user_predict*T        # 自动联想，桌面端 no-op
     - lua_translator@*calculator
     - lua_translator@*force_gc
     - lua_translator@*cloud*translator               # 云拼音
@@ -61,7 +60,7 @@ patch:
     - lua_filter@*corrector
     - reverse_lookup_filter@radical_reverse_lookup
     - lua_filter@*autocap_filter
-    - lua_filter@*wanxiang.user_predict*F            # 调频重排，置于 pin_cand 之前（置顶 > 调频）
+    - lua_filter@*wanxiang.context_reorder*F         # 调频重排，置于 pin_cand 之前（置顶 > 调频）
     - lua_filter@*pin_cand_filter
     - lua_filter@*reduce_english_filter
     - lua_filter@*aux_lookup_filter
@@ -145,7 +144,7 @@ patch:
   translator/max_homophones: 7              # 同音候选上限
   translator/max_homographs: 7              # 多音字候选上限
 
-  user_predict/db_name: predict             # 预测库放用户目录根，纳入 Rime 同步
+  context_reorder/db_name: predict          # 调频库沿用 predict 名，放用户目录根，纳入 Rime 同步
 
   # 符号 / 超级符号 识别正则
   recognizer/patterns/punct: "^/([0-9]|10|[A-Za-z]+[:;]?)$"
