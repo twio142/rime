@@ -70,6 +70,7 @@ patch:
     - simplifier@chinese_english
     - simplifier@traditionalize
     # - simplifier@mars
+    - lua_filter@*date_token_comment                 # 动态日期候选加注释，须在 super_filter 之前
     - lua_filter@*wanxiang.super_filter              # 成对符号/转义/兜底，末尾（作用于最终文本），uniquifier 之前
     - uniquifier
 

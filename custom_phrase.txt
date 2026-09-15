@@ -122,3 +122,35 @@ _(:зゝ∠)_	thql
 ತಎತ	yrnm
 (￣ε(# ￣)☆╰╮(￣皿 ￣//)	zzni
 ( ᑭ`д´)ᓀ))д´)	zzni
+
+# 动态日期（\ 转义，由 wanxiang.super_filter 展开为 9月15日 形式）
+# 统一 D 前缀
+
+\昨天	Dzt
+\今天	Djt
+\明天	Dmt
+\前天	Dqt
+\后天	Dht
+\大前天	Ddq
+\大后天	Ddh
+\上周一	Dla
+\上周二	Dls
+\上周三	Dld
+\上周四	Dlf
+\上周五	Dlj
+\上周六	Dlk
+\上周日	Dll
+\本周一	Dta
+\本周二	Dts
+\本周三	Dtd
+\本周四	Dtf
+\本周五	Dtj
+\本周六	Dtk
+\本周日	Dtl
+\下周一	Dna
+\下周二	Dns
+\下周三	Dnd
+\下周四	Dnf
+\下周五	Dnj
+\下周六	Dnk
+\下周日	Dnl
