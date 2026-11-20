@@ -153,7 +153,8 @@ keyboards:
               - action:
                   symbol: {char: P}
       - keys:
-          - action: none
+          - action:
+              characterMargin: {char: a}
             width: {percentage: 0.05}
           - action:
               character: {char: a}
@@ -284,12 +285,14 @@ keyboards:
                   symbol: {char: l}
               - action:
                   symbol: {char: L}
-          - action: none
+          - action:
+              characterMargin: {char: l}
             width: {percentage: 0.05}
       - keys:
           - action: shift
             width: {percentage: 0.13}
-          - action: none
+          - action:
+              characterMargin: {char: z}
             width: {percentage: 0.02}
           - action:
               character: {char: z}
@@ -405,7 +408,8 @@ keyboards:
                   symbol: {char: m}
               - action:
                   symbol: {char: M}
-          - action: none
+          - action:
+              characterMargin: {char: m}
             width: {percentage: 0.02}
           - action: backspace
             width: {percentage: 0.13}
@@ -456,14 +460,14 @@ keyboards:
             label: {systemImageName: return}
             callout:
               - action:
+                  shortcutCommand: "#粘贴"
+                label: 粘贴
+              - action:
                   shortcutCommand: "#复制"
                 label: 复制
               - action:
                   shortcutCommand: "#剪切"
                 label: 剪切
-              - action:
-                  shortcutCommand: "#粘贴"
-                label: 粘贴
               - action:
                   shortcutCommand: "#撤销"
                 label: 撤销
@@ -606,7 +610,9 @@ keyboards:
                 display: false
                 direction: up
       - keys:
-          - action: none
+          - action:
+              characterMargin: {char: a}
+            processByRIME: false
             width: {percentage: 0.05}
           - action:
               character: {char: a}
@@ -701,12 +707,16 @@ keyboards:
                   character: {char: L}
                 display: false
                 direction: up
-          - action: none
+          - action:
+              characterMargin: {char: l}
+            processByRIME: false
             width: {percentage: 0.05}
       - keys:
           - action: shift
             width: {percentage: 0.13}
-          - action: none
+          - action:
+              characterMargin: {char: z}
+            processByRIME: false
             width: {percentage: 0.02}
           - action:
               character: {char: z}
@@ -778,7 +788,9 @@ keyboards:
                   character: {char: M}
                 display: false
                 direction: up
-          - action: none
+          - action:
+              characterMargin: {char: m}
+            processByRIME: false
             width: {percentage: 0.02}
           - action: backspace
             width: {percentage: 0.13}
@@ -832,14 +844,14 @@ keyboards:
             label: {systemImageName: return}
             callout:
               - action:
+                  shortcutCommand: "#粘贴"
+                label: 粘贴
+              - action:
                   shortcutCommand: "#复制"
                 label: 复制
               - action:
                   shortcutCommand: "#剪切"
                 label: 剪切
-              - action:
-                  shortcutCommand: "#粘贴"
-                label: 粘贴
               - action:
                   shortcutCommand: "#撤销"
                 label: 撤销
@@ -1022,7 +1034,8 @@ keyboards:
               keyboardType: 符号
             width: {percentage: 0.13}
             label: "#+="
-          - action: none
+          - action:
+              character: {char: .}
             width: {percentage: 0.02}
           - action:
               character: {char: .}
@@ -1105,7 +1118,8 @@ keyboards:
                   character: {char: ‚}
               - action:
                   character: {char: "`"}
-          - action: none
+          - action:
+              characterMargin: {char: "'"}
             width: {percentage: 0.02}
           - action: backspace
             width: {percentage: 0.13}
@@ -1124,14 +1138,14 @@ keyboards:
             label: {systemImageName: return}
             callout:
               - action:
+                  shortcutCommand: "#粘贴"
+                label: 粘贴
+              - action:
                   shortcutCommand: "#复制"
                 label: 复制
               - action:
                   shortcutCommand: "#剪切"
                 label: 剪切
-              - action:
-                  shortcutCommand: "#粘贴"
-                label: 粘贴
               - action:
                   shortcutCommand: "#撤销"
                 label: 撤销
@@ -1287,7 +1301,8 @@ keyboards:
               keyboardType: 数字
             width: {percentage: 0.13}
             label: {systemImageName: numbers}
-          - action: none
+          - action:
+              characterMargin: {char: .}
             width: {percentage: 0.02}
           - action:
               character: {char: .}
@@ -1365,7 +1380,8 @@ keyboards:
                   character: {char: ‚}
               - action:
                   symbol: {char: "`"}
-          - action: none
+          - action:
+              characterMargin: {char: "'"}
             width: {percentage: 0.02}
           - action: backspace
             width: {percentage: 0.13}
@@ -1384,14 +1400,14 @@ keyboards:
             label: {systemImageName: return}
             callout:
               - action:
+                  shortcutCommand: "#粘贴"
+                label: 粘贴
+              - action:
                   shortcutCommand: "#复制"
                 label: 复制
               - action:
                   shortcutCommand: "#剪切"
                 label: 剪切
-              - action:
-                  shortcutCommand: "#粘贴"
-                label: 粘贴
               - action:
                   shortcutCommand: "#撤销"
                 label: 撤销
@@ -1568,7 +1584,9 @@ keyboards:
               keyboardType: 符号_EN
             width: {percentage: 0.13}
             label: "#+="
-          - action: none
+          - action:
+              characterMargin: {char: .}
+            processByRIME: false
             width: {percentage: 0.02}
           - action:
               character: {char: .}
@@ -1659,8 +1677,10 @@ keyboards:
                   character: {char: ‚}
               - action:
                   character: {char: "`"}
-          - action: none
+          - action:
+              characterMargin: {char: ’}
             width: {percentage: 0.02}
+            processByRIME: false
           - action: backspace
             width: {percentage: 0.13}
       - keys:
@@ -1678,14 +1698,14 @@ keyboards:
             label: {systemImageName: return}
             callout:
               - action:
+                  shortcutCommand: "#粘贴"
+                label: 粘贴
+              - action:
                   shortcutCommand: "#复制"
                 label: 复制
               - action:
                   shortcutCommand: "#剪切"
                 label: 剪切
-              - action:
-                  shortcutCommand: "#粘贴"
-                label: 粘贴
               - action:
                   shortcutCommand: "#撤销"
                 label: 撤销
@@ -1845,8 +1865,10 @@ keyboards:
               keyboardType: 数字_EN
             width: {percentage: 0.13}
             label: {systemImageName: numbers}
-          - action: none
+          - action:
+              characterMargin: {char: .}
             width: {percentage: 0.02}
+            processByRIME: false
           - action:
               character: {char: .}
             width: available
@@ -1931,7 +1953,8 @@ keyboards:
                   character: {char: ‚}
               - action:
                   character: {char: "`"}
-          - action: none
+          - action:
+              characterMargin: {char: "'"}
             width: {percentage: 0.02}
           - action: backspace
             width: {percentage: 0.13}
@@ -1950,14 +1973,14 @@ keyboards:
             label: {systemImageName: return}
             callout:
               - action:
+                  shortcutCommand: "#粘贴"
+                label: 粘贴
+              - action:
                   shortcutCommand: "#复制"
                 label: 复制
               - action:
                   shortcutCommand: "#剪切"
                 label: 剪切
-              - action:
-                  shortcutCommand: "#粘贴"
-                label: 粘贴
               - action:
                   shortcutCommand: "#撤销"
                 label: 撤销
