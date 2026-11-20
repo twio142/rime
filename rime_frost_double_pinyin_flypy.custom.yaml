@@ -25,7 +25,6 @@ patch:
   engine/processors:
     - lua_processor@*wanxiang.context_reorder*P      # 调频——记录上屏、学习、退格回滚、Ctrl+Del 删除
     - lua_processor@*wanxiang.partial_commit         # 候选切割 Ctrl+1~0，须在 selector 前抢数字键
-    - lua_processor@*select_character
     - lua_processor@*switcher
     - ascii_composer
     - recognizer
@@ -50,7 +49,7 @@ patch:
     - table_translator@radical_lookup
     - lua_translator@*unicode
     - lua_translator@*number_translator
-    - lua_translator@*wanxiang.super_symbols         # 超级符号库，/sym /emo 检索
+    - lua_translator@*wanxiang.super_symbols         # 超级符号库，/emo 检索
     - lua_translator@*calculator
     - lua_translator@*force_gc
     - lua_translator@*cloud*translator               # 云拼音
@@ -150,10 +149,9 @@ patch:
 
   # 符号 / 超级符号 识别正则
   recognizer/patterns/punct: "^/([0-9]|10|[A-Za-z]+[:;]?)$"
-  recognizer/patterns/super_sym: "^/sym[.?/][A-Za-z.]*([?/][A-Za-z.]*)?$"
   recognizer/patterns/super_emoji: "^/emo[.?/][A-Za-z.]*([?/][A-Za-z.]*)?$"
   super_symbols/prefix_emoji: /emo
-  recognizer/patterns/super_sym_pre: "^/sym[.?/]?$"
+  super_symbols/prefix_sym: \x01            # 停用 /sym
   recognizer/patterns/super_emoji_pre: "^/emo[.?/]?$"
 
   paired_symbols/trigger: S
