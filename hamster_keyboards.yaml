@@ -209,6 +209,10 @@ keyboards:
                 label: ()
                 direction: up
               - action:
+                  character: {char: ）}
+                display: false
+                direction: down
+              - action:
                   character: {char: f}
                 processByRIME: true
                 direction: left
@@ -235,6 +239,10 @@ keyboards:
                   character: {char: 「}
                 label: 「」
                 direction: up
+              - action:
+                  character: {char: 」}
+                display: false
+                direction: down
             callout:
               - action:
                   symbol: {char: h}
@@ -248,10 +256,13 @@ keyboards:
             darkModeStyleName: base
             swipe:
               - action:
-                  character: {char: '"'}
+                  character: {char: “}
                 label: “”
-                processByRIME: true
                 direction: up
+              - action:
+                  character: {char: ”}
+                display: false
+                direction: down
               - action:
                   character: {char: j}
                 processByRIME: true
@@ -276,10 +287,13 @@ keyboards:
             darkModeStyleName: base
             swipe:
               - action:
-                  character: {char: "'"}
+                  character: {char: ‘}
                 label: ‘’
-                processByRIME: true
                 direction: up
+              - action:
+                  character: {char: ’}
+                display: false
+                direction: down
             callout:
               - action:
                   symbol: {char: l}
