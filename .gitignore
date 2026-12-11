@@ -42,5 +42,9 @@ data/
 __pycache__/
 *.pyc
 
-.github/
+.github/**
+!.github/workflows/
+!.github/workflows/predict-db.yml
+!.github/predict/
+!.github/predict/build_pairs.py
 .claude/
