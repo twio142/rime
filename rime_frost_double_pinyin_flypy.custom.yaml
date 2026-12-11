@@ -23,6 +23,7 @@ patch:
     - lua_processor@*switcher
     - predictor                                      # 上屏联想，须在 key_binder 前
     - ascii_composer
+    - lua_processor@*aux_lookup_filter*char_processor  # 逐字辅筛，`` 进入
     - recognizer
     - key_binder
     - speller
