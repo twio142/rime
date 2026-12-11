@@ -1,0 +1,137 @@
+name: Build predict db
+
+# Word-level next-word predictions (上屏联想) for librime-predict, built from the
+# MNBVC Zhihu corpus and the rime-frost lexicon. Manual only: a full run is long.
+
+on:
+  workflow_dispatch:
+    inputs:
+      shards:
+        description: "Zhihu shards to use, space-separated (0-4; ~220 MB each, 4 is ~130 MB)"
+        default: "0"
+      max_docs:
+        description: "Stop after this many Q&A records (0 = all records in the chosen shards)"
+        default: "200000"
+      min_count:
+        description: "Minimum times a word pair must occur"
+        default: "20"
+      top:
+        description: "Next-word candidates kept per head"
+        default: "8"
+      commit:
+        description: "Commit predict-frost.db back to the branch"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+env:
+  MNBVC_URL: https://huggingface.co/datasets/liwu/MNBVC/resolve/main/qa/20230196/zhihu
+  # Single-character heads (GPL-3.0).
+  SEED_REPO: kenspc/rime-predict-zh
+  SEED_SHA: bfacc145f10f1ed748c32907818857934e88804a
+  # Same librime as Squirrel 1.1.2; build_predict must come from librime's own tree.
+  LIBRIME_REF: "1.16.0"
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: rime
+
+      - name: Cache corpus
+        uses: actions/cache@v4
+        with:
+          path: corpus
+          key: mnbvc-zhihu-20230196-${{ inputs.shards }}
+
+      - name: Download corpus
+        env:
+          SHARDS: ${{ inputs.shards }}
+        run: |
+          mkdir -p corpus
+          for i in $SHARDS; do
+            [ -s "corpus/$i.jsonl.gz" ] && continue
+            curl -fL --retry 3 -o "corpus/$i.jsonl.gz" "$MNBVC_URL/$i.jsonl.gz"
+          done
+          ls -l corpus
+
+      - name: Download seed table and format reference
+        run: |
+          curl -fL -o seed.tsv "https://raw.githubusercontent.com/$SEED_REPO/$SEED_SHA/src/predict-zhs.tsv"
+          ref=https://github.com/rime/librime-predict/releases/download/data-1.0
+          curl -fL -o ref.txt "$ref/predict.txt"
+          curl -fL -o ref.db "$ref/predict.db"
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Count word pairs
+        env:
+          SHARDS: ${{ inputs.shards }}
+          MAX_DOCS: ${{ inputs.max_docs }}
+          MIN_COUNT: ${{ inputs.min_count }}
+          TOP: ${{ inputs.top }}
+        run: |
+          pip install jieba
+          files=(); for i in $SHARDS; do files+=("corpus/$i.jsonl.gz"); done
+          python rime/.github/predict/build_pairs.py \
+            --root rime --corpus "${files[@]}" --seed seed.tsv \
+            --out out/predict-frost.tsv \
+            --max-docs "$MAX_DOCS" --min-count "$MIN_COUNT" --top "$TOP" \
+            --workers "$(nproc)"
+
+      - name: Checkout librime
+        uses: actions/checkout@v4
+        with:
+          repository: rime/librime
+          ref: ${{ env.LIBRIME_REF }}
+          path: librime
+
+      - name: Checkout librime-predict
+        uses: actions/checkout@v4
+        with:
+          repository: rime/librime-predict
+          path: librime/plugins/predict
+
+      - name: Build build_predict
+        working-directory: librime
+        run: |
+          ./action-install-linux.sh
+          cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DBUILD_TEST=OFF
+          cmake --build build --target build_predict
+
+      - name: Compile db
+        run: |
+          tool=librime/build/plugins/predict/bin/build_predict
+          # Format check, as librime-predict's own CI does: rebuilding the official
+          # predict.txt must reproduce the official predict.db byte for byte.
+          "$tool" check.db < ref.txt
+          cmp check.db ref.db
+          "$tool" out/predict-frost.db < out/predict-frost.tsv
+          ls -l out
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: predict-frost
+          path: |
+            out/predict-frost.db
+            out/predict-frost.tsv
+            out/predict-frost.stats.json
+
+      - name: Commit db
+        if: ${{ inputs.commit }}
+        working-directory: rime
+        run: |
+          cp ../out/predict-frost.db .
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add predict-frost.db
+          git diff --cached --quiet && exit 0
+          git commit -m "chore(predict): rebuild predict-frost.db (shards: ${{ inputs.shards }}, max_docs: ${{ inputs.max_docs }})"
+          git push
