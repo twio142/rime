@@ -243,6 +243,16 @@ keyboards:
                   character: {char: 」}
                 display: false
                 direction: down
+              - action:
+                  shortcutCommand:
+                    sendKeys: {keys: "["}
+                display: false
+                direction: left
+              - action:
+                  shortcutCommand:
+                    sendKeys: {keys: "]"}
+                display: false
+                direction: right
             callout:
               - action:
                   symbol: {char: h}
@@ -294,6 +304,11 @@ keyboards:
                   character: {char: ’}
                 display: false
                 direction: down
+              - action:
+                  shortcutCommand:
+                    sendKeys: {keys: "`"}
+                display: false
+                direction: left
             callout:
               - action:
                   symbol: {char: l}
@@ -467,7 +482,7 @@ keyboards:
                   shortcutCommand: "#简繁切换"
                 label: 繁
               - action:
-                  shortcutCommand: "#方案切换"
+                  shortcutCommand: "#RimeSwitcher"
                 label: 㞢
           - action: enter
             width: {percentage: 0.15}
