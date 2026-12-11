@@ -158,6 +158,15 @@ patch:
   super_symbols/prefix_sym: \x01            # 停用 /sym
   recognizer/patterns/super_emoji_pre: "^/emo[.?/]?$"
 
+  punctuator/symbols/+:
+    /a;: [ä]
+    "/A:": [Ä]
+    /o;: [ö]
+    "/O:": [Ö]
+    /u;: [ü]
+    "/U:": [Ü]
+    /eu: [€]
+
   paired_symbols/trigger: S
   paired_symbols/symkey/=:
     b: "《|》"
