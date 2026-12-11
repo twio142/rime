@@ -5,16 +5,11 @@ patch:
       states: [中, Ａ]
     - name: traditionalization
       states: [简, 繁]
-    - name: full_shape
-      states: [􀀂, 􀀁]
-    - name: search_single_char # 辅码查词时是否单字优先
-      states: [词, 字]
-      reset: 1
     - name: emoji
-      states: [🫥, 😐]
+      reset: 1
+    - name: prediction         # 上屏联想 (librime-predict)
       reset: 1
     - name: context_reorder    # 上下文调频
-      states: [􀕧, 􀆿]
       reset: 1
     - name: pin_cand           # 手动置顶，常开
       reset: 1
@@ -26,6 +21,7 @@ patch:
     - lua_processor@*wanxiang.context_reorder*P      # 调频——记录上屏、学习、退格回滚、Ctrl+Del 删除
     - lua_processor@*wanxiang.partial_commit         # 候选切割 Ctrl+1~0，须在 selector 前抢数字键
     - lua_processor@*switcher
+    - predictor                                      # 上屏联想，须在 key_binder 前
     - ascii_composer
     - recognizer
     - key_binder
@@ -37,6 +33,7 @@ patch:
     - lua_processor@*cloud*processor                 # 云拼音
 
   engine/translators:
+    - predict_translator                             # 上屏联想
     - punct_translator
     - table_translator@frost_aux
     - script_translator
@@ -146,6 +143,12 @@ patch:
   translator/max_homographs: 7              # 多音字候选上限
 
   context_reorder/db_name: predict          # 调频库沿用 predict 名，放用户目录根，纳入 Rime 同步
+
+  # 上屏联想：librime-predict 读取的词表，来自 https://github.com/kenspc/rime-predict-zh (GPL-3.0)
+  # 不叫 predict.db，避免和上面 context_reorder 的 predict.userdb 混淆
+  predictor/db: predict-zhs.db
+  predictor/max_candidates: 7
+  predictor/max_iterations: 1               # 只联想一轮，选了联想词后不再继续
 
   # 符号 / 超级符号 识别正则
   recognizer/patterns/punct: "^/([0-9]|10|[A-Za-z]+[:;]?)$"
