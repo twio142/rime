@@ -7,8 +7,10 @@ librime-predict's build_predict (whitespace-separated, so no spaces in words).
 Pipeline:
   1. Lexicon = every pure-CJK word in the dictionaries rime_frost.dict.yaml imports.
   2. jieba segments the corpus with that lexicon only (HMM off), so tokens are rime-frost words.
-  3. Count adjacent word pairs inside CJK runs (punctuation, digits, Latin break a run).
-  4. Score pairs by count x PMI, keep the top N next-words per multi-character head.
+  3. Count adjacent word pairs inside CJK runs (punctuation, digits, Latin break a run),
+     once per document, so one long answer repeating a phrase cannot dominate.
+  4. Drop fragments and Zhihu boilerplate as next words, score the rest by
+     document count x PMI, keep the top N next-words per multi-character head.
   5. Single-character heads come from a seed TSV (kenspc/rime-predict-zh), not the corpus.
 """
 
@@ -26,8 +28,25 @@ from pathlib import Path
 CJK_RUN = re.compile(r"[㐀-䶿一-鿿\U00020000-\U0003134f]+")
 PURE_CJK = re.compile(r"^[㐀-䶿一-鿿\U00020000-\U0003134f]+$")
 SKIP_TABLES = {"cn_dicts/corrections"}  # wrong-pinyin variants of real words
-# Particles and function words that follow almost anything; never offered as a prediction.
+# Particles and function words that follow almost anything. A next word that starts with
+# one is usually a mis-split fragment (的时候, 就出, 过的), so it is dropped too.
 STOP_NEXT = set("的了着过是在和与及也都就吗呢吧啊呀哦嘛么地得之而或但")
+STOP_LAST = set("的了着")  # 下的, 拍的: the head's phrase continues past the next word
+MAX_NEXT_LEN = 4  # longer next words are mostly one-off proper nouns
+# Zhihu answer boilerplate, never wanted as a prediction.
+ZHIHU_NEXT = set(
+    "私信 私信我 题主 答主 楼主 谢邀 有帮助 有用的话 点赞 关注 关注一下 关注我 "
+    "收藏 赞同 评论区 知乎 给大家 小伙伴 宝宝 亲".split()
+)
+
+
+def good_next(word):
+    return (
+        word[0] not in STOP_NEXT
+        and word[-1] not in STOP_LAST
+        and len(word) <= MAX_NEXT_LEN
+        and word not in ZHIHU_NEXT
+    )
 
 
 def log(msg):
@@ -122,12 +141,14 @@ def init_worker(jieba_dict):
 def count_batch(texts):
     uni, pairs = Counter(), Counter()
     for text in texts:
+        seen = set()
         for run in CJK_RUN.findall(text):
             words = _tok.lcut(run, HMM=False)
             uni.update(words)
             for a, b in zip(words, words[1:]):
-                if len(a) >= 2:  # single-character heads come from the seed table
-                    pairs[a + "\t" + b] += 1
+                if len(a) >= 2 and good_next(b):  # single-character heads come from the seed table
+                    seen.add(a + "\t" + b)
+        pairs.update(seen)  # document frequency: each pair counts once per Q&A record
     return len(texts), uni, pairs
 
 
@@ -149,11 +170,11 @@ def main():
     ap.add_argument("--seed", type=Path, help="TSV whose single-character heads are kept as-is")
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--max-docs", type=int, default=0, help="0 = whole corpus")
-    ap.add_argument("--min-count", type=int, default=20)
+    ap.add_argument("--min-count", type=int, default=20, help="minimum number of documents a pair occurs in")
     ap.add_argument("--top", type=int, default=8)
     ap.add_argument("--workers", type=int, default=2)
     ap.add_argument("--batch", type=int, default=2000)
-    ap.add_argument("--max-pairs", type=int, default=8_000_000, help="prune threshold for the pair table")
+    ap.add_argument("--max-pairs", type=int, default=12_000_000, help="prune threshold for the pair table")
     args = ap.parse_args()
 
     lexicon = load_lexicon(args.root, args.root / args.dict)
@@ -186,7 +207,7 @@ def main():
         if c < args.min_count:
             continue
         a, b = key.split("\t")
-        if b in STOP_NEXT or a not in lexicon:
+        if a not in lexicon:
             continue
         pmi = math.log2(c * total / (uni[a] * uni[b]))
         if pmi <= 0:

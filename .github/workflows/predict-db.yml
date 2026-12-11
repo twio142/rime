@@ -13,7 +13,7 @@ on:
         description: "Stop after this many Q&A records (0 = all records in the chosen shards)"
         default: "200000"
       min_count:
-        description: "Minimum times a word pair must occur"
+        description: "Minimum number of Q&A records a word pair must occur in"
         default: "20"
       top:
         description: "Next-word candidates kept per head"
