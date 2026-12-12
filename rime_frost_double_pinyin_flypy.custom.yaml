@@ -132,7 +132,7 @@ patch:
 
   # 使用万象语法模型，获得更自然的候选词序列
   grammar:
-    language: wanxiang-lts-zh-hans
+    language: wanxiang-lts-zh-hans          # https://github.com/amzxyz/RIME-LMDG/releases/download/LTS/wanxiang-lts-zh-hans.gram
     collocation_max_length: 8               # 命中的最长词组
     collocation_min_length: 3               # 白霜词库字频较健全，建议设 3，避开二字高频词干扰
     collocation_penalty: -10                # 对常见搭配的惩罚，负值越大越保守
@@ -145,11 +145,13 @@ patch:
 
   context_reorder/db_name: predict          # 调频库沿用 predict 名，放用户目录根，纳入 Rime 同步
 
-  # 上屏联想：librime-predict 读取的词表，来自 https://github.com/kenspc/rime-predict-zh (GPL-3.0)
+  # 上屏联想：librime-predict 读取的词表
+  # - predict-frost.db：由 .github/workflows/predict-db.yml 从 MNBVC 知乎语料统计的词级联想，单字部分取自 rime-predict-zh
+  # - predict-zhs.db：后备，仅单字联想，来自 https://github.com/kenspc/rime-predict-zh (GPL-3.0)
   # 不叫 predict.db，避免和上面 context_reorder 的 predict.userdb 混淆
-  predictor/db: predict-zhs.db
+  predictor/db: predict-frost.db
   predictor/max_candidates: 7
-  predictor/max_iterations: 1               # 只联想一轮，选了联想词后不再继续
+  predictor/max_iterations: 3               # 连续联想最多三轮，之后停止
 
   # 符号 / 超级符号 识别正则
   recognizer/patterns/punct: "^/([0-9]|10|[A-Za-z]+[:;]?)$"
