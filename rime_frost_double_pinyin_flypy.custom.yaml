@@ -21,6 +21,7 @@ patch:
     - lua_processor@*wanxiang.context_reorder*P      # 调频——记录上屏、学习、退格回滚、Ctrl+Del 删除
     - lua_processor@*wanxiang.partial_commit         # 候选切割 Ctrl+1~0，须在 selector 前抢数字键
     - lua_processor@*switcher
+    - lua_processor@*predict_dismiss                 # 方向键 / 组合键移走光标时收起联想，须在 predictor 前
     - predictor                                      # 上屏联想，须在 key_binder 前
     - ascii_composer
     - lua_processor@*aux_lookup_filter*char_processor  # 逐字辅筛，`` 进入
