@@ -39,6 +39,9 @@ patch:
 
   switcher/caption: …
   switcher/fold_options: false
+  switcher/save_options/+:
+    - prediction
+    - context_reorder
   switcher/hotkeys:
     - Control+Shift+grave
     - Shift+F12

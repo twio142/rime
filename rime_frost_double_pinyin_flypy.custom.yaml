@@ -6,13 +6,13 @@ patch:
     - name: traditionalization
       states: [简, 繁]
     - name: emoji
-      reset: 1
+      states: [∅, 表情]
     - name: prediction         # 上屏联想 (librime-predict)
-      reset: 1
+      states: [∅, 联想]
     - name: context_reorder    # 上下文调频
-      reset: 1
+      states: [∅, 调频]
     - name: pin_cand           # 手动置顶，常开
-      reset: 1
+      states: [∅, 置顶]
 
   translator/keep_comments: false
   translator/preedit_format: []
