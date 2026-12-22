@@ -13,6 +13,9 @@ patch:
       states: [∅, 调频]
     - name: pin_cand           # 手动置顶，常开
       states: [∅, 置顶]
+    - name: chaifen            # 候选注释显示墨奇辅码与拆分
+      reset: 0
+      states: [∅, 辅码]
 
   translator/keep_comments: false
   translator/preedit_format: []

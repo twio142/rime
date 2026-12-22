@@ -34,6 +34,7 @@ patch:
     - {when: composing, accept: Alt+BackSpace, send: Shift+BackSpace}
     - {when: has_menu, accept: Shift+Tab, send: Page_Up}
     - {when: has_menu, accept: Tab, send: Page_Down}
+    - {when: has_menu, accept: Control+s, toggle: chaifen} # 切换辅码显示
 
   key_binder/cloud_pinyin: Control+t
 
