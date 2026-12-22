@@ -30,6 +30,7 @@ patch:
     - lua_processor@*aux_lookup_filter*char_processor  # 逐字辅筛，`` 进入
     - recognizer
     - key_binder
+    - lua_processor@*paired_punct_processor          # 特定标点只在紧跟 paired_symbols/trigger 时进入输入串，否则照常上屏，须在 speller 前
     - speller
     - punctuator
     - selector
@@ -174,17 +175,18 @@ patch:
     "/U:": [Ü]
     /eu: [€]
 
+  speller/alphabet: zyxwvutsrqponmlkjihgfedcbaZYXWVUTSRQPONMLKJIHGFEDCBA`/"<  # 加入 " <，让 S" S< 能进入输入串
   paired_symbols/trigger: S
+  paired_symbols/punct_keys: '"<'                  # 这些键不跟在 S 后时照常当标点上屏 (paired_punct_processor)
   paired_symbols/symkey/=:
-    b: "《|》"
-    s: "‘|’"
-    ss: "'|'"
-    sss: "「|」"
-    p: "（|）"
-    pp: "(|)"
-    q: "“|”"
-    qq: '"|"'
-    qqq: "『|』"
-    r: "【|】"
-    rr: "[|]"
+    <: "《|》"
+    "'": "‘|’"
+    "''": "'|'"
+    "'''": "「|」"
+    '"': "“|”"
+    '""': '"|"'
+    '"""': "『|』"
+    "`": "`|`"
+    b: "（|）"
+    bb: "(|)"
     w: "[[|]]"
