@@ -151,8 +151,6 @@ patch:
   context_reorder/db_name: predict          # 调频库沿用 predict 名，放用户目录根，纳入 Rime 同步
 
   # 上屏联想：librime-predict 读取的词表
-  # - predict-frost.db：由 .github/workflows/predict-db.yml 从 MNBVC 知乎语料统计的词级联想，单字部分取自 rime-predict-zh
-  # - predict-zhs.db：后备，仅单字联想，来自 https://github.com/kenspc/rime-predict-zh (GPL-3.0)
   predictor/db: predict-frost.db
   predictor/max_candidates: 7
   predictor/max_iterations: 3               # 连续联想最多三轮，之后停止
