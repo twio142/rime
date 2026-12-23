@@ -1,7 +1,8 @@
 name: Build predict db
 
 # Word-level next-word predictions (上屏联想) for librime-predict, built from the
-# MNBVC Zhihu corpus and the rime-frost lexicon. Manual only: a full run is long.
+# MNBVC Zhihu corpus and the rime-frost lexicon, then scored by an open LM that drops
+# unnatural pairs and reranks the rest. Manual only: a full run is long.
 
 on:
   workflow_dispatch:
@@ -16,8 +17,17 @@ on:
         description: "Minimum number of Q&A records a word pair must occur in"
         default: "20"
       top:
-        description: "Next-word candidates kept per head"
+        description: "Next-word candidates kept per head (the corpus step keeps 1.5x, the LM step cuts back)"
         default: "8"
+      lm_model:
+        description: "HuggingFace causal LM that scores log P(next | head)"
+        default: "Qwen/Qwen3-1.7B-Base"
+      min_pmi:
+        description: "Drop pairs whose LM PMI, log P(next | head) - log P(next), is below this (empty = no limit)"
+        default: ""
+      min_logp:
+        description: "Drop pairs whose log P(next | head) is below this (empty = no limit)"
+        default: ""
       commit:
         description: "Commit predict-frost.db back to the branch"
         type: boolean
@@ -82,9 +92,29 @@ jobs:
           files=(); for i in $SHARDS; do files+=("corpus/$i.jsonl.gz"); done
           python rime/.github/predict/build_pairs.py \
             --root rime --corpus "${files[@]}" --seed seed.tsv \
-            --out out/predict-frost.tsv \
-            --max-docs "$MAX_DOCS" --min-count "$MIN_COUNT" --top "$TOP" \
+            --out out/predict-pairs.tsv \
+            --max-docs "$MAX_DOCS" --min-count "$MIN_COUNT" --top "$((TOP * 3 / 2))" \
             --workers "$(nproc)"
+
+      - name: Cache LM
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: hf-${{ inputs.lm_model }}
+
+      - name: Score pairs with LM
+        env:
+          LM_MODEL: ${{ inputs.lm_model }}
+          MIN_PMI: ${{ inputs.min_pmi }}
+          MIN_LOGP: ${{ inputs.min_logp }}
+          TOP: ${{ inputs.top }}
+        run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install transformers
+          python rime/.github/predict/lm_score.py \
+            --inp out/predict-pairs.tsv --out out/predict-frost.tsv \
+            --scores out/lm-scores.tsv --model "$LM_MODEL" --top "$TOP" \
+            ${MIN_PMI:+--min-pmi "$MIN_PMI"} ${MIN_LOGP:+--min-logp "$MIN_LOGP"}
 
       - name: Checkout librime
         uses: actions/checkout@v4
@@ -122,7 +152,9 @@ jobs:
           path: |
             out/predict-frost.db
             out/predict-frost.tsv
-            out/predict-frost.stats.json
+            out/predict-pairs.tsv
+            out/predict-pairs.stats.json
+            out/lm-scores.tsv
 
       - name: Commit db
         if: ${{ inputs.commit }}
@@ -133,5 +165,5 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add predict-frost.db
           git diff --cached --quiet && exit 0
-          git commit -m "chore(predict): rebuild predict-frost.db (shards: ${{ inputs.shards }}, max_docs: ${{ inputs.max_docs }})"
+          git commit -m "chore(predict): rebuild predict-frost.db (shards: ${{ inputs.shards }}, max_docs: ${{ inputs.max_docs }}, lm: ${{ inputs.lm_model }}, min_pmi: ${{ inputs.min_pmi }}, min_logp: ${{ inputs.min_logp }})"
           git push

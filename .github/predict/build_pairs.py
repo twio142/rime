@@ -8,8 +8,9 @@ Pipeline:
   1. Lexicon = every pure-CJK word in the dictionaries rime_frost.dict.yaml imports.
   2. jieba segments the corpus with that lexicon only (HMM off), so tokens are rime-frost words.
   3. Count adjacent word pairs inside CJK runs (punctuation, digits, Latin break a run),
-     once per document, so one long answer repeating a phrase cannot dominate.
-  4. Drop fragments and Zhihu boilerplate as next words, score the rest by
+     once per document, so one long answer repeating a phrase cannot dominate. A compound
+     that splits into two lexicon words also counts as that pair (天气不错 -> 天气, 不错).
+  4. Drop single characters, fragments and Zhihu boilerplate as next words, score the rest by
      document count x PMI, keep the top N next-words per multi-character head.
   5. Single-character heads come from a seed TSV (kenspc/rime-predict-zh), not the corpus.
 """
@@ -138,6 +139,22 @@ def init_worker(jieba_dict):
     _tok.initialize()
 
 
+def in_lexicon(word):
+    return _tok.FREQ.get(word, 0) > 0  # jieba also stores every prefix, with frequency 0
+
+
+def inner_pairs(word):
+    """Splits of a compound into two lexicon words: 天气不错 -> (天气, 不错).
+
+    jieba keeps a lexicon compound whole, so without this the best next words of a head
+    (天气 -> 不错 / 变化 / 预报, 月落乌啼 -> 霜满天) are never seen as pairs.
+    """
+    for k in range(2, len(word) - 1):
+        a, b = word[:k], word[k:]
+        if in_lexicon(a) and in_lexicon(b):
+            yield a, b
+
+
 def count_batch(texts):
     uni, pairs = Counter(), Counter()
     for text in texts:
@@ -145,8 +162,16 @@ def count_batch(texts):
         for run in CJK_RUN.findall(text):
             words = _tok.lcut(run, HMM=False)
             uni.update(words)
-            for a, b in zip(words, words[1:]):
-                if len(a) >= 2 and good_next(b):  # single-character heads come from the seed table
+            cands = list(zip(words, words[1:]))
+            for w in words:
+                if len(w) >= 4:
+                    for a, b in inner_pairs(w):
+                        uni.update((a, b))
+                        cands.append((a, b))
+            for a, b in cands:
+                # Single-character heads come from the seed table. Single-character next words
+                # (天气 -> 里 / 下 / 等) are grammar glue, never a useful prediction.
+                if len(a) >= 2 and len(b) >= 2 and good_next(b):
                     seen.add(a + "\t" + b)
         pairs.update(seen)  # document frequency: each pair counts once per Q&A record
     return len(texts), uni, pairs
