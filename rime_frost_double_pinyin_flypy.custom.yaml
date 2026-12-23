@@ -139,12 +139,12 @@ patch:
   grammar:
     language: wanxiang-lts-zh-hans          # https://github.com/amzxyz/RIME-LMDG/releases/download/LTS/wanxiang-lts-zh-hans.gram
     collocation_max_length: 8               # 命中的最长词组
-    collocation_min_length: 3               # 白霜词库字频较健全，建议设 3，避开二字高频词干扰
-    collocation_penalty: -10                # 对常见搭配的惩罚，负值越大越保守
-    non_collocation_penalty: -17            # 对不搭配组合的惩罚
-    weak_collocation_penalty: -24           # 对弱搭配的惩罚
-    rear_penalty: -18                       # 对句尾词的惩罚，避免结构不自然
-  translator/contextual_suggestions: false  # 用模型优化输出结果。建议关闭
+    collocation_min_length: 2               # 搭配最短字数，低于此算「弱搭配」
+    collocation_penalty: -15                # 模型认得的搭配：模型分 + 此值
+    non_collocation_penalty: -5             # 模型不认得时的保底分；比上项高，即模型须很有把握才改词频排序
+    weak_collocation_penalty: -100          # 过短搭配：等于作废
+    rear_penalty: -10                       # 句尾词：模型分 + 此值
+  translator/contextual_suggestions: true   # 用模型给出多条整句候选
   translator/max_homophones: 7              # 同音候选上限
   translator/max_homographs: 7              # 多音字候选上限
 
@@ -153,7 +153,6 @@ patch:
   # 上屏联想：librime-predict 读取的词表
   # - predict-frost.db：由 .github/workflows/predict-db.yml 从 MNBVC 知乎语料统计的词级联想，单字部分取自 rime-predict-zh
   # - predict-zhs.db：后备，仅单字联想，来自 https://github.com/kenspc/rime-predict-zh (GPL-3.0)
-  # 不叫 predict.db，避免和上面 context_reorder 的 predict.userdb 混淆
   predictor/db: predict-frost.db
   predictor/max_candidates: 7
   predictor/max_iterations: 3               # 连续联想最多三轮，之后停止
