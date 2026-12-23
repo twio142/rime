@@ -4,8 +4,15 @@
 keyboards:
   - name: 18键
     isPrimary: true
+    rowHeight:
+      portrait: 53.1
+      landscape: 40
     rows:
       - keys:
+          - action: none
+            width:
+              portrait: {percentage: 0}
+              landscape: {percentage: 0.1}
           - action:
               character: {char: q}
             width: available
@@ -152,7 +159,15 @@ keyboards:
                   symbol: {char: p}
               - action:
                   symbol: {char: P}
+          - action: none
+            width:
+              portrait: {percentage: 0}
+              landscape: {percentage: 0.1}
       - keys:
+          - action: none
+            width:
+              portrait: {percentage: 0}
+              landscape: {percentage: 0.1}
           - action:
               characterMargin: {char: a}
             width: {percentage: 0.05}
@@ -317,9 +332,19 @@ keyboards:
           - action:
               characterMargin: {char: l}
             width: {percentage: 0.05}
+          - action: none
+            width:
+              portrait: {percentage: 0}
+              landscape: {percentage: 0.1}
       - keys:
+          - action: none
+            width:
+              portrait: {percentage: 0}
+              landscape: {percentage: 0.1}
           - action: shift
-            width: {percentage: 0.13}
+            width:
+              portrait: {percentage: 0.13}
+              landscape: {percentage: 0.1}
           - action:
               characterMargin: {char: z}
             width: {percentage: 0.02}
@@ -441,15 +466,27 @@ keyboards:
               characterMargin: {char: m}
             width: {percentage: 0.02}
           - action: backspace
-            width: {percentage: 0.13}
+            width:
+              portrait: {percentage: 0.13}
+              landscape: {percentage: 0.1}
             swipe:
               - action:
                   shortcutCommand: "#重输"
                 direction: left
+          - action: none
+            width:
+              portrait: {percentage: 0}
+              landscape: {percentage: 0.1}
       - keys:
+          - action: none
+            width:
+              portrait: {percentage: 0}
+              landscape: {percentage: 0.1}
           - action:
               keyboardType: 数字
-            width: {percentage: 0.125}
+            width:
+              portrait: {percentage: 0.125}
+              landscape: {percentage: 0.1}
             label: {systemImageName: numbers}
             swipe:
               - action:
@@ -461,7 +498,9 @@ keyboards:
                   keyboardType: emojis
                 label: ◡̈
           - action: nextKeyboard
-            width: {percentage: 0.125}
+            width:
+              portrait: {percentage: 0.125}
+              landscape: {percentage: 0.1}
           - action: space
             width: available
             swipe:
@@ -475,7 +514,9 @@ keyboards:
                 direction: right
           - action:
               keyboardType: 英文
-            width: {percentage: 0.125}
+            width:
+              portrait: {percentage: 0.125}
+              landscape: {percentage: 0.1}
             label: EN
             callout:
               - action:
@@ -485,7 +526,9 @@ keyboards:
                   shortcutCommand: "#RimeSwitcher"
                 label: 㞢
           - action: enter
-            width: {percentage: 0.15}
+            width:
+              portrait: {percentage: 0.15}
+              landscape: {percentage: 0.12}
             label: {systemImageName: return}
             callout:
               - action:
@@ -503,10 +546,14 @@ keyboards:
               - action:
                   shortcutCommand: "#重做"
                 label: 重做
+          - action: none
+            width:
+              portrait: {percentage: 0}
+              landscape: {percentage: 0.1}
     buttonInsets:
       left: 3
       bottom: 4
-      top: 6
+      top: 4
       right: 3
     keyStyle:
       base:
@@ -517,8 +564,15 @@ keyboards:
 
   - name: 英文
     isPrimary: true
+    rowHeight:
+      portrait: 53.1
+      landscape: 40
     rows:
       - keys:
+          - action: none
+            width:
+              portrait: {percentage: 0}
+              landscape: {percentage: 0.1}
           - action:
               character: {char: q}
             width: available
@@ -638,7 +692,15 @@ keyboards:
                   character: {char: P}
                 display: false
                 direction: up
+          - action: none
+            width:
+              portrait: {percentage: 0}
+              landscape: {percentage: 0.1}
       - keys:
+          - action: none
+            width:
+              portrait: {percentage: 0}
+              landscape: {percentage: 0.1}
           - action:
               characterMargin: {char: a}
             processByRIME: false
@@ -740,9 +802,19 @@ keyboards:
               characterMargin: {char: l}
             processByRIME: false
             width: {percentage: 0.05}
+          - action: none
+            width:
+              portrait: {percentage: 0}
+              landscape: {percentage: 0.1}
       - keys:
+          - action: none
+            width:
+              portrait: {percentage: 0}
+              landscape: {percentage: 0.1}
           - action: shift
-            width: {percentage: 0.13}
+            width:
+              portrait: {percentage: 0.13}
+              landscape: {percentage: 0.1}
           - action:
               characterMargin: {char: z}
             processByRIME: false
@@ -822,11 +894,23 @@ keyboards:
             processByRIME: false
             width: {percentage: 0.02}
           - action: backspace
-            width: {percentage: 0.13}
+            width:
+              portrait: {percentage: 0.13}
+              landscape: {percentage: 0.1}
+          - action: none
+            width:
+              portrait: {percentage: 0}
+              landscape: {percentage: 0.1}
       - keys:
+          - action: none
+            width:
+              portrait: {percentage: 0}
+              landscape: {percentage: 0.1}
           - action:
               keyboardType: 数字_EN
-            width: {percentage: 0.125}
+            width:
+              portrait: {percentage: 0.125}
+              landscape: {percentage: 0.1}
             label: {systemImageName: numbers}
             swipe:
               - action:
@@ -838,14 +922,18 @@ keyboards:
                   keyboardType: emojis
                 label: ◡̈
           - action: nextKeyboard
-            width: {percentage: 0.125}
+            width:
+              portrait: {percentage: 0.125}
+              landscape: {percentage: 0.1}
           - action: space
             width: available
             label: space
           - action:
               character: {char: ","}
             processByRIME: false
-            width: {percentage: 0.1}
+            width:
+              portrait: {percentage: 0.1}
+              landscape: {percentage: 0.08}
             swipe:
               - action:
                   character: {char: .}
@@ -859,7 +947,9 @@ keyboards:
                   symbol: {char: ","}
           - action:
               keyboardType: 18键
-            width: {percentage: 0.125}
+            width:
+              portrait: {percentage: 0.125}
+              landscape: {percentage: 0.1}
             label: 中
             callout:
               - action:
@@ -869,7 +959,9 @@ keyboards:
                   shortcutCommand: "#方案切换"
                 label: 㞢
           - action: enter
-            width: {percentage: 0.15}
+            width:
+              portrait: {percentage: 0.15}
+              landscape: {percentage: 0.12}
             label: {systemImageName: return}
             callout:
               - action:
@@ -887,15 +979,26 @@ keyboards:
               - action:
                   shortcutCommand: "#重做"
                 label: 重做
+          - action: none
+            width:
+              portrait: {percentage: 0}
+              landscape: {percentage: 0.1}
     buttonInsets:
       left: 3
       bottom: 4
-      top: 6
+      top: 4
       right: 3
 
   - name: 数字
+    rowHeight:
+      portrait: 53.1
+      landscape: 40
     rows:
       - keys:
+          - action: none
+            width:
+              portrait: {percentage: 0}
+              landscape: {percentage: 0.1}
           - action:
               character: {char: "1"}
             width: available
@@ -926,7 +1029,15 @@ keyboards:
           - action:
               character: {char: "0"}
             width: available
+          - action: none
+            width:
+              portrait: {percentage: 0}
+              landscape: {percentage: 0.1}
       - keys:
+          - action: none
+            width:
+              portrait: {percentage: 0}
+              landscape: {percentage: 0.1}
           - action:
               character: {char: "-"}
             width: available
@@ -1058,13 +1169,23 @@ keyboards:
                   character: {char: «}
               - action:
                   character: {char: »}
+          - action: none
+            width:
+              portrait: {percentage: 0}
+              landscape: {percentage: 0.1}
       - keys:
+          - action: none
+            width:
+              portrait: {percentage: 0}
+              landscape: {percentage: 0.1}
           - action:
               keyboardType: 符号
-            width: {percentage: 0.13}
+            width:
+              portrait: {percentage: 0.13}
+              landscape: {percentage: 0.1}
             label: "#+="
           - action:
-              character: {char: .}
+              characterMargin: {char: .}
             width: {percentage: 0.02}
           - action:
               character: {char: .}
@@ -1151,19 +1272,35 @@ keyboards:
               characterMargin: {char: "'"}
             width: {percentage: 0.02}
           - action: backspace
-            width: {percentage: 0.13}
+            width:
+              portrait: {percentage: 0.13}
+              landscape: {percentage: 0.1}
+          - action: none
+            width:
+              portrait: {percentage: 0}
+              landscape: {percentage: 0.1}
       - keys:
+          - action: none
+            width:
+              portrait: {percentage: 0}
+              landscape: {percentage: 0.1}
           - action:
               keyboardType: 18键
-            width: {percentage: 0.125}
+            width:
+              portrait: {percentage: 0.125}
+              landscape: {percentage: 0.1}
             label: {systemImageName: characters.uppercase}
           - action: nextKeyboard
-            width: {percentage: 0.125}
+            width:
+              portrait: {percentage: 0.125}
+              landscape: {percentage: 0.1}
           - action: space
             width: available
             label: space
           - action: enter
-            width: {percentage: 0.2}
+            width:
+              portrait: {percentage: 0.2}
+              landscape: {percentage: 0.16}
             label: {systemImageName: return}
             callout:
               - action:
@@ -1181,15 +1318,26 @@ keyboards:
               - action:
                   shortcutCommand: "#重做"
                 label: 重做
+          - action: none
+            width:
+              portrait: {percentage: 0}
+              landscape: {percentage: 0.1}
     buttonInsets:
       left: 3
       bottom: 4
-      top: 6
+      top: 4
       right: 3
 
   - name: 符号
+    rowHeight:
+      portrait: 53.1
+      landscape: 40
     rows:
       - keys:
+          - action: none
+            width:
+              portrait: {percentage: 0}
+              landscape: {percentage: 0.1}
           - action:
               character: {char: 「}
             width: available
@@ -1256,7 +1404,15 @@ keyboards:
               character: {char: =}
             width: available
             processByRIME: false
+          - action: none
+            width:
+              portrait: {percentage: 0}
+              landscape: {percentage: 0.1}
       - keys:
+          - action: none
+            width:
+              portrait: {percentage: 0}
+              landscape: {percentage: 0.1}
           - action:
               character: {char: _}
             width: available
@@ -1325,10 +1481,20 @@ keyboards:
                   symbol: {char: •}
               - action:
                   symbol: {char: "`"}
+          - action: none
+            width:
+              portrait: {percentage: 0}
+              landscape: {percentage: 0.1}
       - keys:
+          - action: none
+            width:
+              portrait: {percentage: 0}
+              landscape: {percentage: 0.1}
           - action:
               keyboardType: 数字
-            width: {percentage: 0.13}
+            width:
+              portrait: {percentage: 0.13}
+              landscape: {percentage: 0.1}
             label: {systemImageName: numbers}
           - action:
               characterMargin: {char: .}
@@ -1413,19 +1579,35 @@ keyboards:
               characterMargin: {char: "'"}
             width: {percentage: 0.02}
           - action: backspace
-            width: {percentage: 0.13}
+            width:
+              portrait: {percentage: 0.13}
+              landscape: {percentage: 0.1}
+          - action: none
+            width:
+              portrait: {percentage: 0}
+              landscape: {percentage: 0.1}
       - keys:
+          - action: none
+            width:
+              portrait: {percentage: 0}
+              landscape: {percentage: 0.1}
           - action:
               keyboardType: 18键
-            width: {percentage: 0.125}
+            width:
+              portrait: {percentage: 0.125}
+              landscape: {percentage: 0.1}
             label: {systemImageName: characters.uppercase}
           - action: nextKeyboard
-            width: {percentage: 0.125}
+            width:
+              portrait: {percentage: 0.125}
+              landscape: {percentage: 0.1}
           - action: space
             width: available
             label: space
           - action: enter
-            width: {percentage: 0.2}
+            width:
+              portrait: {percentage: 0.2}
+              landscape: {percentage: 0.16}
             label: {systemImageName: return}
             callout:
               - action:
@@ -1443,15 +1625,26 @@ keyboards:
               - action:
                   shortcutCommand: "#重做"
                 label: 重做
+          - action: none
+            width:
+              portrait: {percentage: 0}
+              landscape: {percentage: 0.1}
     buttonInsets:
       left: 3
       bottom: 4
-      top: 6
+      top: 4
       right: 3
 
   - name: 数字_EN
+    rowHeight:
+      portrait: 53.1
+      landscape: 40
     rows:
       - keys:
+          - action: none
+            width:
+              portrait: {percentage: 0}
+              landscape: {percentage: 0.1}
           - action:
               character: {char: "1"}
             width: available
@@ -1482,7 +1675,15 @@ keyboards:
           - action:
               character: {char: "0"}
             width: available
+          - action: none
+            width:
+              portrait: {percentage: 0}
+              landscape: {percentage: 0.1}
       - keys:
+          - action: none
+            width:
+              portrait: {percentage: 0}
+              landscape: {percentage: 0.1}
           - action:
               character: {char: "-"}
             width: available
@@ -1608,10 +1809,20 @@ keyboards:
                   character: {char: «}
               - action:
                   character: {char: »}
+          - action: none
+            width:
+              portrait: {percentage: 0}
+              landscape: {percentage: 0.1}
       - keys:
+          - action: none
+            width:
+              portrait: {percentage: 0}
+              landscape: {percentage: 0.1}
           - action:
               keyboardType: 符号_EN
-            width: {percentage: 0.13}
+            width:
+              portrait: {percentage: 0.13}
+              landscape: {percentage: 0.1}
             label: "#+="
           - action:
               characterMargin: {char: .}
@@ -1711,14 +1922,28 @@ keyboards:
             width: {percentage: 0.02}
             processByRIME: false
           - action: backspace
-            width: {percentage: 0.13}
+            width:
+              portrait: {percentage: 0.13}
+              landscape: {percentage: 0.1}
+          - action: none
+            width:
+              portrait: {percentage: 0}
+              landscape: {percentage: 0.1}
       - keys:
+          - action: none
+            width:
+              portrait: {percentage: 0}
+              landscape: {percentage: 0.1}
           - action:
               keyboardType: 英文
-            width: {percentage: 0.125}
+            width:
+              portrait: {percentage: 0.125}
+              landscape: {percentage: 0.1}
             label: {systemImageName: characters.uppercase}
           - action: nextKeyboard
-            width: {percentage: 0.125}
+            width:
+              portrait: {percentage: 0.125}
+              landscape: {percentage: 0.1}
           - action:
               character: {char: " "}
             width: available
@@ -1741,15 +1966,26 @@ keyboards:
               - action:
                   shortcutCommand: "#重做"
                 label: 重做
+          - action: none
+            width:
+              portrait: {percentage: 0}
+              landscape: {percentage: 0.1}
     buttonInsets:
       left: 3
       bottom: 4
-      top: 6
+      top: 4
       right: 3
 
   - name: 符号_EN
+    rowHeight:
+      portrait: 53.1
+      landscape: 40
     rows:
       - keys:
+          - action: none
+            width:
+              portrait: {percentage: 0}
+              landscape: {percentage: 0.1}
           - action:
               character: {char: "["}
             width: available
@@ -1818,7 +2054,15 @@ keyboards:
               character: {char: =}
             width: available
             processByRIME: false
+          - action: none
+            width:
+              portrait: {percentage: 0}
+              landscape: {percentage: 0.1}
       - keys:
+          - action: none
+            width:
+              portrait: {percentage: 0}
+              landscape: {percentage: 0.1}
           - action:
               character: {char: _}
             width: available
@@ -1889,10 +2133,20 @@ keyboards:
                   symbol: {char: •}
               - action:
                   character: {char: "`"}
+          - action: none
+            width:
+              portrait: {percentage: 0}
+              landscape: {percentage: 0.1}
       - keys:
+          - action: none
+            width:
+              portrait: {percentage: 0}
+              landscape: {percentage: 0.1}
           - action:
               keyboardType: 数字_EN
-            width: {percentage: 0.13}
+            width:
+              portrait: {percentage: 0.13}
+              landscape: {percentage: 0.1}
             label: {systemImageName: numbers}
           - action:
               characterMargin: {char: .}
@@ -1986,14 +2240,28 @@ keyboards:
               characterMargin: {char: "'"}
             width: {percentage: 0.02}
           - action: backspace
-            width: {percentage: 0.13}
+            width:
+              portrait: {percentage: 0.13}
+              landscape: {percentage: 0.1}
+          - action: none
+            width:
+              portrait: {percentage: 0}
+              landscape: {percentage: 0.1}
       - keys:
+          - action: none
+            width:
+              portrait: {percentage: 0}
+              landscape: {percentage: 0.1}
           - action:
               keyboardType: 英文
-            width: {percentage: 0.125}
+            width:
+              portrait: {percentage: 0.125}
+              landscape: {percentage: 0.1}
             label: {systemImageName: characters.uppercase}
           - action: nextKeyboard
-            width: {percentage: 0.125}
+            width:
+              portrait: {percentage: 0.125}
+              landscape: {percentage: 0.1}
           - action:
               character: {char: " "}
             width: available
@@ -2016,8 +2284,12 @@ keyboards:
               - action:
                   shortcutCommand: "#重做"
                 label: 重做
+          - action: none
+            width:
+              portrait: {percentage: 0}
+              landscape: {percentage: 0.1}
     buttonInsets:
       left: 3
       bottom: 4
-      top: 6
+      top: 4
       right: 3
