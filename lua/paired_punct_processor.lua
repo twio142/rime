@@ -29,6 +29,11 @@ function P.func(key, env)
         return 2
     end
     local input = ctx.input
+    if input == "" then
+        -- 只有预测菜单（输入串为空）：丢弃预测，不能 commit，否则会上屏首个预测候选
+        ctx:clear()
+        return 2
+    end
     if ctx.caret_pos == #input and #input > #env.trigger and input:sub(-#env.trigger) == env.trigger then
         return 2 -- 紧跟触发键：交给 speller 收进输入串
     end
